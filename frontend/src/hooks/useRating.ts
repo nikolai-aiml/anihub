@@ -22,6 +22,7 @@ export function useRating(animeId: number) {
       await queryClient.refetchQueries({ queryKey: ["rating", animeId] });
       // Инвалидируем кэш аниме (общий рейтинг изменился)
       queryClient.invalidateQueries({ queryKey: ["anime", animeId] });
+      queryClient.invalidateQueries({ queryKey: ["yearly-statistics"] });
       showToast(`Оценка сохранена: ${value}/10`, "success");
     },
     onError: (err: any) => {
@@ -34,6 +35,7 @@ export function useRating(animeId: number) {
     onSuccess: async () => {
       await queryClient.refetchQueries({ queryKey: ["rating", animeId] });
       queryClient.invalidateQueries({ queryKey: ["anime", animeId] });
+      queryClient.invalidateQueries({ queryKey: ["yearly-statistics"] });
       showToast("Оценка удалена", "success");
     },
     onError: (err: any) => {

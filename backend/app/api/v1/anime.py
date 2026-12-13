@@ -4,7 +4,7 @@ from fastapi import APIRouter, Query
 
 from app.api.deps import DbSession
 from app.models.anime import AnimeStatus, AnimeType
-from app.schemas.anime import AnimeRead, PaginatedAnime
+from app.schemas.anime import AnimeFilters, AnimeRead, PaginatedAnime
 from app.services.anime import AnimeService
 
 router = APIRouter(prefix="/anime", tags=["anime"])
@@ -36,6 +36,11 @@ async def list_anime(
         status=status,
         studio=studio,
     )
+@router.get("/filters", response_model=AnimeFilters)
+async def get_anime_filters(db: DbSession) -> AnimeFilters:
+    return await AnimeService(db).get_filters()
+
+
 @router.get("/spotlight")
 async def get_spotlight(db: DbSession) -> dict:
     """Топ-5 месяца + Новинки сезона для главной страницы."""

@@ -1,215 +1,145 @@
+import type { PointerEvent } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../contexts/AuthContext";
-import { useDashboard } from "../hooks/useDashboard";
-import { animeApi } from "../api/anime";
-import { HeroBackground } from "../components/HeroBackground";
-import { SakuraPetals } from "../components/SakuraPetals";
-import { AmbientParticles } from "../components/AmbientParticles";
-import { GlowButton } from "../components/GlowButton";
-import { AnimeCarousel } from "../components/AnimeCarousel";
+import { AnimePoster } from "../components/AnimePoster";
+import { LibraryProgress } from "../components/LibraryProgress";
 import { SpotlightCarousel } from "../components/SpotlightCarousel";
 import { Loader } from "../components/Loader";
-import {
-  BookIcon,
-  ArrowRightIcon,
-  SparklesIcon,
-} from "../components/icons";
+import { ArrowRightIcon, BookIcon } from "../components/icons";
+import { useLibrary } from "../hooks/useLibrary";
+import { animeApi } from "../api/anime";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
+const petals = [
+  { left: "7%", delay: "-5s", duration: "12s" },
+  { left: "21%", delay: "-9s", duration: "18s" },
+  { left: "44%", delay: "-7s", duration: "13s" },
+  { left: "58%", delay: "-3s", duration: "16s" },
+  { left: "68%", delay: "-11s", duration: "15s" },
+  { left: "78%", delay: "-2s", duration: "12s" },
+  { left: "85%", delay: "-8s", duration: "17s" },
+  { left: "93%", delay: "-5s", duration: "14s" },
+];
 
-// ============ ГОСТЬ ============
-function GuestHome() {
-  const { data: spotlight } = useQuery({
+function scatterPetals(event: PointerEvent<HTMLElement>) {
+  if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  for (const petal of event.currentTarget.querySelectorAll<HTMLElement>(".home-petal")) {
+    if (petal.getAnimations().some((animation) => animation.id === "scatter")) continue;
+    const rect = petal.getBoundingClientRect();
+    const dx = rect.left + rect.width / 2 - event.clientX;
+    const dy = rect.top + rect.height / 2 - event.clientY;
+    const distance = Math.hypot(dx, dy);
+    if (distance > 110) continue;
+
+    const angle = distance < 1 ? Math.random() * Math.PI * 2 : Math.atan2(dy, dx);
+    const push = 30 + (110 - distance) * 0.8;
+    petal.animate([
+      { translate: "0 0" },
+      { translate: `${Math.cos(angle) * push}px ${Math.sin(angle) * push}px`, offset: 0.26 },
+      { translate: "0 0" },
+    ], { id: "scatter", duration: 1050, easing: "ease-out" });
+  }
+}
+
+function CatalogHero({ signedIn }: { signedIn: boolean }) {
+  return (
+    <section onPointerMove={scatterPetals} className="home-hero relative isolate flex min-h-[25rem] items-end overflow-hidden rounded-2xl border border-white/10 bg-navigation sm:min-h-[28rem] sm:items-center lg:min-h-[32rem]" aria-labelledby="home-title">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <img className="home-wallpaper h-full w-full object-cover" src="/home-sakura-evening.webp" alt="" fetchPriority="high" />
+        <div className="home-shade absolute inset-0" />
+        <div className="home-lantern-glow absolute inset-0" />
+        {petals.map(({ left, delay, duration }) => (
+          <span key={left} className="home-petal" style={{ left, animationDelay: delay, animationDuration: duration }} />
+        ))}
+        <div className="home-fireflies absolute inset-0" />
+      </div>
+
+      <div className="w-full px-5 pb-7 pt-32 sm:px-8 sm:py-12 lg:px-11">
+        <h1 id="home-title" className="max-w-[13ch] text-[clamp(2rem,4.4vw,4.2rem)] font-bold leading-[1.07] tracking-[-0.06em] text-white">
+          Найди своё следующее аниме
+        </h1>
+        <p className="mt-3 max-w-[33ch] text-sm leading-6 text-gray-200 sm:mt-4 sm:text-base">
+          Выбирай, что посмотреть, и следи за прогрессом в своей библиотеке.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-7">
+          <Link to="/catalog" className="btn-primary gap-2">
+            Открыть каталог <ArrowRightIcon className="h-4 w-4" />
+          </Link>
+          <Link to={signedIn ? "/library" : "/register"} className="btn-ghost border-white/20 bg-navigation/75">
+            {signedIn ? "Моя библиотека" : "Создать аккаунт"}
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WatchingNow() {
+  const { data: library = [], isLoading: libraryLoading, isError: libraryError } = useLibrary();
+  const watching = library
+    .filter((entry) => entry.status === "watching")
+    .sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at))
+    .slice(0, 5);
+
+  return (
+    <section aria-labelledby="watching-title">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 id="watching-title" className="section-title">Смотрю сейчас</h2>
+        <Link to="/library" className="text-sm font-medium text-primary hover:underline">Моя библиотека</Link>
+      </div>
+      {libraryLoading ? <Loader /> : libraryError ? (
+        <p role="alert" className="text-muted">Не удалось загрузить прогресс.</p>
+      ) : watching.length > 0 ? (
+        <div className="grid gap-3 min-[900px]:grid-cols-2">
+          {watching.map((entry) => (
+            <article key={entry.id} className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-surface p-3 sm:gap-4 sm:p-4">
+              <AnimePoster anime={entry.anime} decorative className="aspect-[2/3] w-14 shrink-0 rounded-lg sm:w-16" />
+              <div className="min-w-0 flex-1">
+                <h3 className="text-sm font-bold sm:text-base">
+                  <Link to={`/anime/${entry.anime_id}`} className="line-clamp-2 hover:text-primary">
+                    {entry.anime.title}
+                  </Link>
+                </h3>
+                <LibraryProgress entry={entry} compact />
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div className="flex items-start gap-3 rounded-xl border border-border bg-surface p-4">
+          <BookIcon className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+          <p className="text-sm leading-6 text-muted">Добавь тайтл со статусом «Смотрю», чтобы видеть здесь прогресс по сериям.</p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+export function Home() {
+  const { user, loading } = useAuth();
+  const { data: spotlight, isLoading, isError, refetch } = useQuery({
     queryKey: ["spotlight"],
-    queryFn: () => animeApi.spotlight(),
+    queryFn: animeApi.spotlight,
   });
 
   return (
-    <div className="relative container mx-auto px-6 py-20 md:py-28" style={{ zIndex: 2 }}>
-      <motion.div
-        className="text-center"
-        initial={{ opacity: 0, y: 30, filter: "blur(12px)" }}
-        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
-      >
-        <h1 className="text-6xl md:text-8xl font-bold font-display tracking-tight">
-          <span className="title-fill-gradient" data-text="ANIHUB">
-            ANIHUB
-          </span>
-        </h1>
-
-        <p className="text-lg md:text-xl text-gray-400 mt-6 max-w-2xl mx-auto leading-relaxed">
-          Твоя личная платформа для аниме: каталог, библиотека, прогресс,
-          оценки, статистика
-        </p>
-      </motion.div>
-
-      <motion.div
-        className="flex flex-col sm:flex-row justify-center items-center gap-4 mt-12"
-        initial={{ opacity: 0, y: 30, filter: "blur(12px)" }}
-        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        transition={{ duration: 0.8, delay: 0.4, ease: EASE }}
-      >
-        <Link to="/catalog">
-          <GlowButton variant="primary">
-            <BookIcon className="w-5 h-5" />
-            Открыть каталог
-            <ArrowRightIcon className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
-          </GlowButton>
-        </Link>
-        <Link to="/register">
-          <GlowButton variant="ghost">
-            <SparklesIcon className="w-5 h-5" />
-            Создать аккаунт
-          </GlowButton>
-        </Link>
-      </motion.div>
-
-      {/* Карусели */}
-      <div className="mt-20 space-y-8 max-w-6xl mx-auto">
-        {spotlight?.top_month && spotlight.top_month.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.7, ease: EASE }}
-          >
-            <SpotlightCarousel
-              label="🔥 Топ 5 месяца"
-              subtitle="Лучшие аниме по рейтингу"
-              anime={spotlight.top_month}
-            />
-          </motion.div>
-        )}
-
-        {spotlight?.new_season && spotlight.new_season.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.9, ease: EASE }}
-          >
-            <SpotlightCarousel
-              label="🆕 Новинки сезона"
-              subtitle="Лучшее за последние годы"
-              anime={spotlight.new_season}
-            />
-          </motion.div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-// ============ АВТОРИЗОВАННЫЙ ============
-function UserDashboard() {
-  const { user } = useAuth();
-  const { data: dashboard, isLoading } = useDashboard();
-
-  if (isLoading) return <Loader />;
-  if (!dashboard) return null;
-
-  const hasData =
-    dashboard.continue_watching.length > 0 ||
-    dashboard.recommendations.length > 0;
-
-  return (
-    <div className="relative container mx-auto px-6 py-8" style={{ zIndex: 2 }}>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: EASE }}
-        className="mb-10"
-      >
-        <h1 className="text-4xl md:text-5xl font-bold font-display">
-          С возвращением,{" "}
-          <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            {user?.username}
-          </span>
-        </h1>
-        <p className="text-muted mt-2">
-          {hasData
-            ? "Вот что интересного для вас сегодня"
-            : "Начните собирать свою коллекцию аниме"}
-        </p>
-      </motion.div>
-
-      {dashboard.continue_watching.length > 0 && (
-        <AnimeCarousel
-          title="📚 Продолжить"
-          subtitle="Недавно добавленное в библиотеку"
-          anime={dashboard.continue_watching}
-          viewAllLink="/library"
-        />
+    <div className="page-shell space-y-8 sm:space-y-10">
+      <CatalogHero signedIn={!!user} />
+      {!loading && user && <WatchingNow />}
+      {isLoading && <Loader />}
+      {isError && (
+        <div className="card flex flex-wrap items-center justify-between gap-3 p-4" role="status">
+          <p className="text-sm text-muted">Подборки пока не загрузились.</p>
+          <button type="button" className="btn-ghost" onClick={() => refetch()}>Повторить</button>
+        </div>
       )}
-
-      {dashboard.recommendations.length > 0 && (
-        <AnimeCarousel
-          title="✨ Рекомендации для вас"
-          subtitle={
-            dashboard.top_genres.length > 0
-              ? `По вашим любимым жанрам: ${dashboard.top_genres.join(", ")}`
-              : "Популярное аниме"
-          }
-          anime={dashboard.recommendations}
-          viewAllLink="/catalog"
-        />
+      {spotlight && (
+        <div className="home-spotlights">
+          <SpotlightCarousel label="Популярное" anime={spotlight.top_month} viewAllLink="/catalog?sort=rating" />
+          <SpotlightCarousel label="Недавние релизы" anime={spotlight.new_season} viewAllLink="/catalog?sort=year" autoPlayInterval={8500} />
+        </div>
       )}
-
-      {dashboard.popular.length > 0 && (
-        <AnimeCarousel
-          title="🔥 Популярное"
-          subtitle="Топ по рейтингу"
-          anime={dashboard.popular}
-          viewAllLink="/catalog?sort=rating"
-        />
-      )}
-
-      {dashboard.new_releases.length > 0 && (
-        <AnimeCarousel
-          title="🆕 Новые релизы"
-          subtitle="Последние годы"
-          anime={dashboard.new_releases}
-          viewAllLink="/catalog?sort=year"
-        />
-      )}
-
-      {!hasData && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="text-center py-16"
-        >
-          <div className="text-6xl mb-6">🎬</div>
-          <h2 className="text-2xl font-bold font-display mb-3">
-            Добро пожаловать в ANIHUB
-          </h2>
-          <p className="text-muted mb-8 max-w-md mx-auto">
-            Откройте каталог, добавьте аниме в библиотеку и получайте
-            персональные рекомендации
-          </p>
-          <Link to="/catalog" className="btn-primary inline-flex items-center gap-2">
-            Открыть каталог
-            <ArrowRightIcon className="w-4 h-4" />
-          </Link>
-        </motion.div>
-      )}
-    </div>
-  );
-}
-
-// ============ ГЛАВНАЯ ============
-export function Home() {
-  const { user } = useAuth();
-
-  return (
-    <div className="relative min-h-[calc(100vh-4rem)] overflow-hidden">
-      <HeroBackground />
-      <SakuraPetals />
-      <AmbientParticles />
-
-      {user ? <UserDashboard /> : <GuestHome />}
     </div>
   );
 }

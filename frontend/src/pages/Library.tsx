@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useLibrary } from "../hooks/useLibrary";
+import { LibraryProgress } from "../components/LibraryProgress";
 import { AnimeCard } from "../components/AnimeCard";
 import { Loader } from "../components/Loader";
 import { BookIcon, ArrowRightIcon } from "../components/icons";
@@ -17,7 +18,7 @@ const TABS: Array<{ value: LibraryStatus | "all"; label: string }> = [
 
 export function Library() {
   const [activeTab, setActiveTab] = useState<LibraryStatus | "all">("all");
-  const { data: allEntries = [], isLoading } = useLibrary();
+  const { data: allEntries = [], isLoading, isError, refetch } = useLibrary();
 
   // Фильтрация на клиенте
   const entries = useMemo(() => {
@@ -35,6 +36,14 @@ export function Library() {
   }, [allEntries]);
 
   if (isLoading) return <Loader />;
+  if (isError) return (
+    <div className="container mx-auto px-6 py-12">
+      <p role="alert">Не удалось загрузить библиотеку.</p>
+      <button type="button" className="btn-ghost mt-3" onClick={() => refetch()}>
+        Повторить
+      </button>
+    </div>
+  );
 
   // Empty state — библиотека пуста целиком
   if (allEntries.length === 0) {
@@ -61,7 +70,7 @@ export function Library() {
   }
 
   return (
-    <div className="container mx-auto px-6 py-8">
+    <div className="page-shell">
       <div className="mb-8">
         <h1 className="text-3xl font-bold font-display">Моя библиотека</h1>
         <p className="text-muted text-sm mt-1">
@@ -116,10 +125,11 @@ export function Library() {
 
       {/* Сетка */}
       {entries.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        <div className="catalog-grid">
           {entries.map((entry) => (
-            <div key={entry.id} className="relative">
+            <div key={entry.id} className="relative flex min-w-0 flex-col [&>a]:h-auto [&>a]:flex-1">
               <AnimeCard anime={entry.anime} />
+              <LibraryProgress entry={entry} />
               <div className="absolute top-2 left-2 z-10 px-2 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/10 text-xs font-medium text-white">
                 {LIBRARY_STATUS_LABELS[entry.status]}
               </div>

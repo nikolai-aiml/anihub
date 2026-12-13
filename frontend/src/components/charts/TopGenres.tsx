@@ -3,15 +3,21 @@ import { translateGenre } from "../../types";
 
 interface TopGenresProps {
   genres: GenreCount[];
+  title?: string;
+  emptyMessage?: string;
 }
 
-export function TopGenres({ genres }: TopGenresProps) {
+export function TopGenres({
+  genres,
+  title = "Любимые жанры",
+  emptyMessage = "Добавь аниме в библиотеку, чтобы увидеть статистику жанров",
+}: TopGenresProps) {
   if (genres.length === 0) {
     return (
       <div className="glass rounded-2xl p-6 border border-white/5">
-        <h3 className="text-lg font-bold font-display mb-4">Любимые жанры</h3>
+        <h3 className="text-lg font-bold font-display mb-4">{title}</h3>
         <p className="text-muted text-sm text-center py-8">
-          Добавь аниме в библиотеку, чтобы увидеть статистику жанров
+          {emptyMessage}
         </p>
       </div>
     );
@@ -21,7 +27,7 @@ export function TopGenres({ genres }: TopGenresProps) {
 
   return (
     <div className="glass rounded-2xl p-6 border border-white/5">
-      <h3 className="text-lg font-bold font-display mb-6">Любимые жанры</h3>
+      <h3 className="text-lg font-bold font-display mb-6">{title}</h3>
 
       <div className="space-y-3">
         {genres.map((genre, index) => {

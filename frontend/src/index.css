@@ -1,3 +1,5 @@
+@config "../tailwind.config.cjs";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,27 +9,81 @@
 }
 
 body {
-  @apply text-white antialiased;
+  @apply bg-bg text-white antialiased;
   font-family: "Inter", system-ui, sans-serif;
-  background-color: #0a0a0f;
   min-height: 100vh;
+}
+
+@layer base {
+  :where(a, button, select, input, textarea):focus-visible {
+    outline: 2px solid theme("colors.primary");
+    outline-offset: 3px;
+  }
 }
 
 @layer components {
   .btn {
-    @apply px-4 py-2 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex min-h-10 items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply btn bg-primary hover:bg-primary-hover text-white;
+    @apply btn bg-primary text-[#19122c] hover:bg-primary-hover;
   }
   .btn-ghost {
-    @apply btn border border-border hover:bg-surface text-white;
+    @apply btn border border-border bg-surface text-white hover:border-primary/45 hover:bg-navigation;
   }
   .input {
-    @apply w-full px-4 py-2.5 bg-surface border border-border rounded-lg text-white placeholder-muted focus:outline-none focus:border-primary transition-colors;
+    @apply w-full min-w-0 rounded-lg border border-border bg-navigation px-3 py-2.5 text-sm text-white placeholder:text-muted transition-colors focus:border-primary focus:outline-none;
   }
   .card {
-    @apply bg-surface border border-border rounded-xl overflow-hidden;
+    @apply overflow-hidden rounded-xl border border-border bg-surface;
+  }
+  .page-shell {
+    @apply mx-auto w-full max-w-[96rem] px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8;
+  }
+  .section-title {
+    @apply text-xl font-bold tracking-tight sm:text-2xl;
+  }
+  .catalog-grid {
+    @apply grid gap-3 sm:gap-4;
+    grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  }
+  .catalog-grid > * {
+    min-width: 0;
+  }
+  .shelf-control {
+    @apply grid h-8 w-8 place-items-center rounded-lg border border-border text-sm text-white transition-colors hover:border-primary/45 hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40;
+  }
+}
+
+.progress-meter {
+  display: block;
+  width: 100%;
+  height: 0.375rem;
+  appearance: none;
+  border: 0;
+  border-radius: 9999px;
+  background: theme("colors.border");
+  color: theme("colors.primary");
+}
+
+.progress-meter::-webkit-progress-bar {
+  border-radius: 9999px;
+  background: theme("colors.border");
+}
+
+.progress-meter::-webkit-progress-value {
+  border-radius: 9999px;
+  background: theme("colors.primary");
+}
+
+.progress-meter::-moz-progress-bar {
+  border-radius: 9999px;
+  background: theme("colors.primary");
+}
+
+@media (max-width: 420px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -71,24 +127,18 @@ body {
 
 /* ========== GLASSMORPHISM UTILITIES ========== */
 .glass {
-  background: rgba(21, 21, 31, 0.5);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: theme("colors.surface");
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .glass-strong {
-  background: rgba(21, 21, 31, 0.7);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  background: theme("colors.navigation");
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .glass-button {
-  background: rgba(139, 92, 246, 0.15);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid rgba(139, 92, 246, 0.3);
+  background: theme("colors.surface");
+  border: 1px solid theme("colors.border");
 }
 
 /* ========== SMOOTH TRANSITIONS ========== */
@@ -112,7 +162,7 @@ body {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0f;
+  background: theme("colors.bg");
 }
 ::-webkit-scrollbar-thumb {
   background: rgba(139, 92, 246, 0.3);
@@ -187,4 +237,102 @@ body {
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+.home-wallpaper {
+  object-position: 64% 57%;
+  transform: scale(1.05);
+  animation: home-wallpaper-pan 24s ease-in-out infinite alternate;
+}
+
+.home-shade {
+  background:
+    linear-gradient(90deg, rgba(10, 9, 20, 0.94), rgba(10, 9, 20, 0.69) 40%, rgba(10, 9, 20, 0.10) 76%),
+    linear-gradient(0deg, rgba(10, 9, 20, 0.42), transparent 42%);
+}
+
+.home-lantern-glow {
+  background:
+    radial-gradient(ellipse at 65% 73%, rgba(255, 166, 75, 0.16), transparent 27%),
+    radial-gradient(ellipse at 88% 40%, rgba(218, 164, 255, 0.22), transparent 32%);
+  mix-blend-mode: screen;
+  animation: home-lantern-pulse 9s ease-in-out infinite alternate;
+}
+
+.home-petal {
+  position: absolute;
+  top: -1rem;
+  width: 0.48rem;
+  height: 0.8rem;
+  border-radius: 75% 20% 65% 50%;
+  background: linear-gradient(135deg, #ffe1ef, #cc74aa);
+  filter: drop-shadow(0 0 0.3rem #f59dca80);
+  animation: home-petal-fall 15s linear infinite;
+}
+
+.home-fireflies {
+  background:
+    radial-gradient(circle 3px at 56% 63%, #ffd69a 25%, #ee956000 100%),
+    radial-gradient(circle 4px at 71% 75%, #ffce90 22%, #ee956000 100%),
+    radial-gradient(circle 3px at 78% 57%, #ffe1ba 25%, #ee956000 100%),
+    radial-gradient(circle 5px at 92% 63%, #ffc679 18%, #ee956000 100%),
+    radial-gradient(circle 3px at 92% 81%, #ffdda0 25%, #ee956000 100%);
+  animation: home-fireflies-drift 6s ease-in-out infinite alternate;
+}
+
+@keyframes home-wallpaper-pan {
+  from { transform: scale(1.05) translate3d(0, 0, 0); }
+  to { transform: scale(1.13) translate3d(-1.3%, 1.1%, 0); }
+}
+
+@keyframes home-lantern-pulse {
+  from { opacity: 0.25; }
+  to { opacity: 0.8; }
+}
+
+@keyframes home-petal-fall {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+  14%, 72% { opacity: 0.72; }
+  45% { transform: translate3d(1.8rem, 13rem, 0) rotate(160deg); }
+  100% { opacity: 0; transform: translate3d(5rem, 37rem, 0) rotate(400deg); }
+}
+
+@keyframes home-fireflies-drift {
+  from { opacity: 0.23; transform: translate3d(0, 5px, 0); }
+  to { opacity: 0.85; transform: translate3d(6px, -6px, 0); }
+}
+
+@media (max-width: 639px) {
+  .home-wallpaper { object-position: 67% 50%; }
+  .home-shade {
+    background: linear-gradient(0deg, rgba(10, 9, 20, 0.98), rgba(10, 9, 20, 0.66) 46%, rgba(10, 9, 20, 0.12) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-wallpaper, .home-lantern-glow, .home-fireflies { animation: none; }
+  .home-petal { display: none; }
+}
+
+.home-spotlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1.5rem;
+}
+
+.spotlight-slide {
+  display: grid;
+  grid-template-columns: 46% minmax(0, 1fr);
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  align-items: center;
+}
+
+.spotlight-poster {
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  align-self: stretch;
+}
+
+.home-petal {
+  width: 0.65rem;
+  height: 1rem;
 }

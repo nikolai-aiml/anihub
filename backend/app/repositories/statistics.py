@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -112,3 +114,40 @@ class StatisticsRepository:
         # Возвращаем последние N месяцев
         data = [{"month": row[0], "count": int(row[1])} for row in rows]
         return data[-months:] if len(data) > months else data
+
+    async def get_yearly_activity(
+        self, user_id: int, start: datetime, end: datetime
+    ) -> tuple[int, list[dict], list[dict]]:
+        completed = select(LibraryEntry.anime_id).where(
+            LibraryEntry.user_id == user_id,
+            LibraryEntry.completed_at >= start,
+            LibraryEntry.completed_at < end,
+        )
+        completed_count = await self.db.scalar(
+            select(func.count()).select_from(completed.subquery())
+        )
+        genre_count = func.count()
+        genres = await self.db.execute(
+            select(Genre.name, genre_count)
+            .join(anime_genres, Genre.id == anime_genres.c.genre_id)
+            .where(anime_genres.c.anime_id.in_(completed))
+            .group_by(Genre.name)
+            .order_by(genre_count.desc(), Genre.name)
+            .limit(5)
+        )
+        perfect_scores = await self.db.execute(
+            select(Anime.id, Anime.title)
+            .join(Rating, Rating.anime_id == Anime.id)
+            .where(
+                Rating.user_id == user_id,
+                Rating.value == 10,
+                Rating.updated_at >= start,
+                Rating.updated_at < end,
+            )
+            .order_by(Rating.updated_at.desc(), Anime.id)
+        )
+        return (
+            completed_count or 0,
+            [{"genre": name, "count": count} for name, count in genres],
+            [{"id": anime_id, "title": title} for anime_id, title in perfect_scores],
+        )

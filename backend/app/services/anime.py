@@ -3,8 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.anime import Anime, AnimeStatus, AnimeType
 from app.repositories.anime import AnimeRepository
-from app.schemas.anime import AnimeRead, PaginatedAnime
-from app.schemas.anime import AnimeListItem
+from app.schemas.anime import AnimeFilters, AnimeListItem, PaginatedAnime
 
 
 class AnimeService:
@@ -20,6 +19,10 @@ class AnimeService:
                 detail="Аниме не найдено",
             )
         return anime
+
+    async def get_filters(self) -> AnimeFilters:
+        genres, years = await self.anime.get_filters()
+        return AnimeFilters(genres=genres, years=years)
 
     async def list_anime(
         self,

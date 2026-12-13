@@ -31,7 +31,7 @@ export function Achievements() {
   ];
 
   return (
-    <div className="container mx-auto px-6 py-8">
+    <div className="page-shell">
       {/* Заголовок */}
       <div className="flex items-center gap-4 mb-8">
         <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/30">

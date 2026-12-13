@@ -47,53 +47,64 @@ export function Register() {
           <p className="text-muted mb-6">Создай новый аккаунт</p>
 
           {error && (
-            <div className="mb-4 p-3 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm">
+            <div role="alert" className="mb-4 p-3 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm">
               {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm mb-2">Username</label>
+              <label htmlFor="register-username" className="block text-sm mb-2">Имя пользователя</label>
               <input
                 type="text"
                 className="input"
+                id="register-username"
+                autoComplete="username"
                 value={form.username}
                 onChange={(e) => update("username", e.target.value)}
                 required
                 minLength={3}
+                maxLength={50}
               />
             </div>
             <div>
-              <label className="block text-sm mb-2">Email</label>
+              <label htmlFor="register-email" className="block text-sm mb-2">Электронная почта</label>
               <input
                 type="email"
                 className="input"
+                id="register-email"
+                autoComplete="email"
                 value={form.email}
                 onChange={(e) => update("email", e.target.value)}
                 required
               />
             </div>
             <div>
-              <label className="block text-sm mb-2">Пароль</label>
+              <label htmlFor="register-password" className="block text-sm mb-2">Пароль</label>
               <input
                 type="password"
                 className="input"
+                id="register-password"
+                autoComplete="new-password"
                 value={form.password}
                 onChange={(e) => update("password", e.target.value)}
                 required
                 minLength={8}
+                maxLength={128}
               />
             </div>
             <div>
-              <label className="block text-sm mb-2">Повторите пароль</label>
+              <label htmlFor="register-password-confirm" className="block text-sm mb-2">Повторите пароль</label>
               <input
                 type="password"
                 className="input"
+                id="register-password-confirm"
+                autoComplete="new-password"
                 value={form.passwordConfirm}
                 onChange={(e) => update("passwordConfirm", e.target.value)}
                 required
                 minLength={8}
+                maxLength={128}
               />
             </div>
             <button type="submit" disabled={loading} className="btn-primary w-full">
@@ -111,4 +122,4 @@ export function Register() {
       </div>
     </div>
   );
-}   
+}

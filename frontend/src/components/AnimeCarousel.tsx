@@ -1,159 +1,73 @@
-import { useRef, useState, useEffect } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimeCard } from "./AnimeCard";
 import { ArrowRightIcon } from "./icons";
-import { StaggerContainer, StaggerItem } from "./Stagger";
 import type { AnimeListItem } from "../types";
 
 interface AnimeCarouselProps {
   title: string;
-  subtitle?: string;
   anime: AnimeListItem[];
   viewAllLink?: string;
 }
 
-export function AnimeCarousel({
-  title,
-  subtitle,
-  anime,
-  viewAllLink,
-}: AnimeCarouselProps) {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
+export function AnimeCarousel({ title, anime, viewAllLink }: AnimeCarouselProps) {
+  const titleId = useId();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ left: false, right: false });
 
-  // Блокируем scroll body при hover, компенсируя ширину скроллбара
   useEffect(() => {
-    if (!isHovered) return;
+    const track = trackRef.current;
+    if (!track) return;
 
-    const scrollbarWidth =
-      window.innerWidth - document.documentElement.clientWidth;
-
-    const prevOverflow = document.body.style.overflow;
-    const prevPaddingRight = document.body.style.paddingRight;
-
-    document.body.style.overflow = "hidden";
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
-    }
+    const update = () => {
+      const left = track.scrollLeft > 2;
+      const right = track.scrollLeft + track.clientWidth < track.scrollWidth - 2;
+      setEdges((current) => current.left === left && current.right === right ? current : { left, right });
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(track);
+    track.addEventListener("scroll", update, { passive: true });
+    update();
 
     return () => {
-      document.body.style.overflow = prevOverflow;
-      document.body.style.paddingRight = prevPaddingRight;
+      observer.disconnect();
+      track.removeEventListener("scroll", update);
     };
-  }, [isHovered]);
-
-  // Плавный scroll колёсиком через RAF
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-
-    let rafId: number | null = null;
-    let targetScrollLeft = 0;
-
-    const handleWheel = (e: WheelEvent) => {
-      // Игнорируем, если есть горизонтальный скролл
-      if (e.deltaX !== 0) return;
-      if (e.deltaY === 0) return;
-
-      if (rafId === null) {
-        targetScrollLeft = el.scrollLeft;
-      }
-
-      targetScrollLeft += e.deltaY;
-
-      const maxScroll = el.scrollWidth - el.clientWidth;
-      targetScrollLeft = Math.max(0, Math.min(maxScroll, targetScrollLeft));
-
-      if (rafId !== null) return;
-
-      const smoothScroll = () => {
-        const diff = targetScrollLeft - el.scrollLeft;
-        if (Math.abs(diff) < 0.5) {
-          el.scrollLeft = targetScrollLeft;
-          rafId = null;
-          return;
-        }
-        el.scrollLeft += diff * 0.2;   // 20% к цели за кадр
-        rafId = requestAnimationFrame(smoothScroll);
-      };
-
-      rafId = requestAnimationFrame(smoothScroll);
-    };
-
-    el.addEventListener("wheel", handleWheel, { passive: true });
-
-    return () => {
-      el.removeEventListener("wheel", handleWheel);
-      if (rafId !== null) cancelAnimationFrame(rafId);
-    };
-  }, []);
+  }, [anime.length]);
 
   if (anime.length === 0) return null;
 
-  const scroll = (direction: "left" | "right") => {
-    if (!scrollRef.current) return;
-    const scrollAmount = direction === "left" ? -400 : 400;
-    scrollRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+  const scroll = (direction: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollBy({ left: direction * track.clientWidth * 0.8, behavior: reducedMotion ? "auto" : "smooth" });
   };
 
   return (
-    <section className="mb-12">
-      <div className="flex items-end justify-between mb-5">
-        <div>
-          <h2 className="text-2xl font-bold font-display">{title}</h2>
-          {subtitle && <p className="text-sm text-muted mt-1">{subtitle}</p>}
-        </div>
-
-        <div className="flex items-center gap-2">
+    <section aria-labelledby={titleId}>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 id={titleId} className="section-title">{title}</h2>
+        <div className="flex items-center gap-1.5">
           {viewAllLink && (
-            <Link
-              to={viewAllLink}
-              className="text-sm text-primary hover:text-primary-hover transition-colors inline-flex items-center gap-1"
-            >
-              Все
-              <ArrowRightIcon className="w-4 h-4" />
+            <Link to={viewAllLink} className="mr-1 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline sm:mr-3">
+              В каталог <ArrowRightIcon className="h-4 w-4" />
             </Link>
           )}
-
-          <div className="hidden md:flex gap-1">
-            <button
-              onClick={() => scroll("left")}
-              className="w-8 h-8 rounded-lg glass-button flex items-center justify-center text-white hover:bg-primary/25 transition-colors"
-              aria-label="Прокрутить влево"
-            >
-              ←
-            </button>
-            <button
-              onClick={() => scroll("right")}
-              className="w-8 h-8 rounded-lg glass-button flex items-center justify-center text-white hover:bg-primary/25 transition-colors"
-              aria-label="Прокрутить вправо"
-            >
-              →
-            </button>
-          </div>
+          {(edges.left || edges.right) && (
+            <>
+              <button type="button" className="shelf-control" disabled={!edges.left} onClick={() => scroll(-1)} aria-label={`Прокрутить «${title}» влево`}>←</button>
+              <button type="button" className="shelf-control" disabled={!edges.right} onClick={() => scroll(1)} aria-label={`Прокрутить «${title}» вправо`}>→</button>
+            </>
+          )}
         </div>
       </div>
-
-      <div
-        ref={scrollRef}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        className="flex gap-4 overflow-x-auto pb-3 scrollbar-hide"
-        style={{
-          scrollbarWidth: "none",
-          msOverflowStyle: "none",
-        }}
-      >
-        <StaggerContainer className="flex gap-4">
-          {anime.map((item) => (
-            <StaggerItem
-              key={item.id}
-              className="flex-shrink-0 w-[160px] sm:w-[180px]"
-            >
-              <AnimeCard anime={item} />
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
+      <div ref={trackRef} className="flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto px-1 pb-3 pt-1 scrollbar-hide sm:gap-4">
+        {anime.map((item) => (
+          <div key={item.id} className="w-[45%] max-w-[12rem] shrink-0 snap-start sm:w-[27%] lg:w-[21%]">
+            <AnimeCard anime={item} />
+          </div>
+        ))}
       </div>
     </section>
   );

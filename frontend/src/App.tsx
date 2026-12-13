@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, matchPath, useLocation } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
 import { AuthProvider } from "./contexts/AuthContext";
@@ -18,6 +18,7 @@ import { Search } from "./pages/Search";
 import { Favorites } from "./pages/Favorites";
 import { Library } from "./pages/Library";
 import { Achievements } from "./pages/Achievements";
+import { YearInAnime } from "./pages/YearInAnime";
 import { Statistics } from "./pages/Statistics";
 import { Settings } from "./pages/Settings";
 import { NotFound } from "./pages/NotFound";
@@ -32,17 +33,19 @@ const queryClient = new QueryClient({
 
 function AppRoutes() {
   const location = useLocation();
+  const watch = matchPath("/watch/:animeId/:episodeNumber?", location.pathname);
+  const transitionKey = watch ? `/watch/${watch.params.animeId}` : location.pathname;
 
   return (
-    <AnimatePresence mode="wait">
-      <PageTransition key={location.pathname}>
+    <AnimatePresence mode="wait" initial={false}>
+      <PageTransition key={transitionKey}>
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/catalog" element={<Catalog />} />
           <Route path="/anime/:id" element={<Anime />} />
-          <Route path="/watch/:animeId/:episodeNumber" element={<Watch />} /> 
+          <Route path="/watch/:animeId/:episodeNumber?" element={<Watch />} />
           <Route path="/search" element={<Search />} />
 
           <Route
@@ -92,6 +95,10 @@ function AppRoutes() {
                 <Statistics />
               </ProtectedRoute>
             }
+          />
+          <Route
+            path="/statistics/year"
+            element={<ProtectedRoute><YearInAnime /></ProtectedRoute>}
           />
           <Route
             path="/settings"

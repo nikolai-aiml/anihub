@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -28,47 +30,40 @@ class LibraryRepository:
         return list(result.scalars().all())
 
     async def get_by_user_and_anime(
-        self, user_id: int, anime_id: int
+        self, user_id: int, anime_id: int, *, for_update: bool = False
     ) -> LibraryEntry | None:
-        result = await self.db.execute(
-            select(LibraryEntry).where(
-                LibraryEntry.user_id == user_id,
-                LibraryEntry.anime_id == anime_id,
-            )
+        stmt = select(LibraryEntry).where(
+            LibraryEntry.user_id == user_id,
+            LibraryEntry.anime_id == anime_id,
         )
-        return result.scalar_one_or_none()
+        if for_update:
+            stmt = stmt.with_for_update()
+        return (await self.db.execute(stmt)).scalar_one_or_none()
 
     async def add(
         self, user_id: int, anime_id: int, status: LibraryStatus
     ) -> LibraryEntry:
         entry = LibraryEntry(user_id=user_id, anime_id=anime_id, status=status)
+        self.set_status(entry, status)
         self.db.add(entry)
-        await self.db.commit()
+        return await self.save(entry)
 
-        # Перезагружаем с eager-load
-        result = await self.db.execute(
-            select(LibraryEntry)
-            .where(LibraryEntry.id == entry.id)
-            .options(selectinload(LibraryEntry.anime).selectinload(Anime.genres))
-        )
-        return result.scalar_one()
-
-    async def update_status(
-        self, user_id: int, anime_id: int, status: LibraryStatus
-    ) -> LibraryEntry | None:
-        entry = await self.get_by_user_and_anime(user_id, anime_id)
-        if not entry:
-            return None
+    @staticmethod
+    def set_status(entry: LibraryEntry, status: LibraryStatus) -> None:
         entry.status = status
-        await self.db.commit()
+        if status == LibraryStatus.COMPLETED and entry.completed_at is None:
+            entry.completed_at = datetime.now(timezone.utc)
 
-        # Перезагружаем с eager-load
+    async def save(self, entry: LibraryEntry) -> LibraryEntry:
+        await self.db.flush()
         result = await self.db.execute(
             select(LibraryEntry)
             .where(LibraryEntry.id == entry.id)
             .options(selectinload(LibraryEntry.anime).selectinload(Anime.genres))
         )
-        return result.scalar_one()
+        saved = result.scalar_one()
+        await self.db.commit()
+        return saved
 
     async def remove(self, user_id: int, anime_id: int) -> None:
         await self.db.execute(

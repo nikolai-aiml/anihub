@@ -1,89 +1,118 @@
+import { useEffect, useRef } from "react";
 import { NavLink } from "react-router-dom";
-import { useAuth } from "../contexts/AuthContext";
-import {
-  HomeIcon,
-  CompassIcon,
-  BookIcon,
-  HeartIcon,
-  TrophyIcon,
-  ChartIcon,
-  SettingsIcon,
-  SearchIcon,
-  LockIcon,
-} from "./icons";
+import { Brand } from "./Brand";
+import { HomeIcon, CompassIcon, CloseIcon } from "./icons";
 
 interface SidebarProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
+const discovery = [
+  { to: "/", label: "Главная", icon: HomeIcon },
+  { to: "/catalog", label: "Каталог", icon: CompassIcon },
+];
+
+function SidebarLinks({
+  items, onNavigate,
+}: { items: typeof discovery; onNavigate?: () => void }) {
+  return (
+    <ul className="space-y-1">
+      {items.map(({ to, label, icon: Icon }) => (
+        <li key={to}>
+          <NavLink
+            to={to}
+            end={to === "/"}
+            onClick={onNavigate}
+            className={({ isActive }) =>
+              `relative flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors ${isActive
+                ? "bg-primary/15 text-primary"
+                : "text-muted hover:bg-white/5 hover:text-white"}`
+            }
+          >
+            {({ isActive }) => (
+              <>
+                {isActive && <span aria-hidden="true" className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-primary" />}
+                <Icon className="h-[1.125rem] w-[1.125rem] shrink-0" />
+                <span>{label}</span>
+              </>
+            )}
+          </NavLink>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function SidebarContents({ onClose }: { onClose?: () => void }) {
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="flex h-[3.75rem] shrink-0 items-center justify-between border-b border-border px-4 lg:px-5">
+        <Brand onClick={onClose} />
+        {onClose && (
+          <button type="button" onClick={onClose} aria-label="Закрыть меню" className="grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-surface hover:text-white">
+            <CloseIcon className="h-5 w-5" />
+          </button>
+        )}
+      </div>
+      <nav aria-label="Основная навигация" className="min-h-0 flex-1 space-y-5 overflow-y-auto p-3 lg:px-4 lg:py-5">
+        <SidebarLinks items={discovery} onNavigate={onClose} />
+      </nav>
+    </div>
+  );
+}
+
 export function Sidebar({ isOpen, onClose }: SidebarProps) {
-  const { user } = useAuth();
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const navItems = [
-    { to: "/", label: "Главная", icon: HomeIcon },
-    { to: "/catalog", label: "Каталог", icon: CompassIcon },
-    { to: "/search", label: "Поиск", icon: SearchIcon },
-    { to: "/library", label: "Библиотека", icon: BookIcon },
-    { to: "/favorites", label: "Избранное", icon: HeartIcon },
-    { to: "/achievements", label: "Достижения", icon: TrophyIcon },
-    { to: "/statistics", label: "Статистика", icon: ChartIcon },
-    { to: "/settings", label: "Настройки", icon: SettingsIcon },
-  ];
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!isOpen) {
+      if (dialog.open) dialog.close();
+      return;
+    }
 
-  // Добавляем админку только для суперпользователя
-  const items = user?.is_superuser
-    ? [...navItems, { to: "/admin", label: "Админ-панель", icon: LockIcon }]
-    : navItems;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    if (desktop.matches) {
+      onClose();
+      return;
+    }
+    if (!dialog.open) dialog.showModal();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) onClose();
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      desktop.removeEventListener("change", closeOnDesktop);
+      document.body.style.overflow = overflow;
+      if (dialog.open) dialog.close();
+    };
+  }, [isOpen, onClose]);
 
   return (
     <>
-      {/* Оверлей на мобильном */}
-      {isOpen && (
-        <div
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden"
-          onClick={onClose}
-        />
-      )}
-
-      {/* Sidebar */}
-      <aside
-        className={`
-          fixed top-16 left-0 bottom-0 w-64 z-40
-          glass-strong border-r border-white/5
-          transition-transform duration-300
-          ${isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
-        `}
-      >
-        <nav className="p-4 space-y-1 overflow-y-auto h-full pb-20">
-          {items.map((item) => {
-            const Icon = item.icon;
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                onClick={onClose}
-                end={item.to === "/"}
-                className={({ isActive }) =>
-                  `group flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-300 ${
-                    isActive
-                      ? "bg-primary/15 text-primary border border-primary/30 shadow-lg shadow-primary/10"
-                      : "text-gray-400 hover:text-white hover:bg-white/5 border border-transparent"
-                  }`
-                }
-              >
-                <Icon className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                <span>{item.label}</span>
-              </NavLink>
-            );
-          })}
-        </nav>
-
-        {/* Подвал sidebar */}
-        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-white/5 glass-strong">
-          <p className="text-xs text-muted text-center">ANIHUB © 2026</p>
-        </div>
+      <aside className="sticky top-0 hidden h-dvh flex-col self-start border-r border-border bg-navigation lg:flex">
+        <SidebarContents />
       </aside>
+      <dialog
+        id="mobile-navigation"
+        ref={dialogRef}
+        aria-label="Меню AniHub"
+        onCancel={onClose}
+        onClick={(event) => {
+          if (event.currentTarget === event.target) {
+            const bounds = event.currentTarget.getBoundingClientRect();
+            if (event.clientX > bounds.right || event.clientY > bounds.bottom) onClose();
+          }
+        }}
+        className="fixed inset-y-0 left-0 right-auto m-0 h-dvh max-h-none w-[min(18rem,88vw)] max-w-none flex-col overflow-hidden bg-navigation p-0 text-white backdrop:bg-black/65 open:flex"
+      >
+        <SidebarContents onClose={onClose} />
+      </dialog>
     </>
   );
 }

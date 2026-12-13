@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
 import { useProfile } from "../hooks/useProfile";
 import { ProfileHeader } from "../components/ProfileHeader";
 import { ProfileStats } from "../components/ProfileStats";
@@ -16,14 +18,27 @@ const TABS: Array<{ value: Tab; label: string }> = [
 
 export function Profile() {
   const { data: profile, isLoading } = useProfile();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<Tab>("overview");
 
   if (isLoading) return <Loader />;
   if (!profile) return null;
 
   return (
-    <div className="container mx-auto px-6 py-8">
+    <div className="page-shell">
       <ProfileHeader profile={profile} />
+
+      <nav aria-label="Личные разделы" className="mt-4 flex flex-wrap items-center gap-2">
+        <Link to="/statistics" className="btn-ghost">Статистика</Link>
+        <Link to="/achievements" className="btn-ghost">Достижения</Link>
+        <Link to="/settings" className="btn-ghost">Настройки</Link>
+        {user?.is_superuser && <Link to="/admin" className="btn-ghost">Админ-панель</Link>}
+        <button type="button" className="btn-ghost" onClick={() => {
+          logout();
+          navigate("/login");
+        }}>Выйти</button>
+      </nav>
 
       <div className="mt-8">
         <ProfileStats stats={profile.stats} />

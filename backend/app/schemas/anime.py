@@ -57,3 +57,7 @@ class PaginatedAnime(BaseModel):
     page: int
     size: int
     pages: int
+
+class AnimeFilters(BaseModel):
+    genres: list[GenreRead]
+    years: list[int]

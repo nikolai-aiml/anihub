@@ -1,37 +1,18 @@
-import { useState, type ReactNode } from "react";
-import { useAuth } from "../contexts/AuthContext";
+import { useCallback, useState, type ReactNode } from "react";
 import { Navbar } from "./Navbar";
 import { Sidebar } from "./Sidebar";
 
-interface AppLayoutProps {
-  children: ReactNode;
-}
-
-export function AppLayout({ children }: AppLayoutProps) {
-  const { user } = useAuth();
+export function AppLayout({ children }: { children: ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const closeSidebar = useCallback(() => setSidebarOpen(false), []);
 
-  // Для гостя — только Navbar + контент
-  if (!user) {
-    return (
-      <div className="min-h-screen">
-        <Navbar />
-        <main>{children}</main>
-      </div>
-    );
-  }
-
-  // Для авторизованного — Navbar + Sidebar + контент
   return (
-    <div className="min-h-screen">
-      <Navbar onMenuClick={() => setSidebarOpen(true)} />
-
-      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-
-      {/* Контент с отступом слева под sidebar */}
-      <main className="lg:pl-64 pt-0 min-h-[calc(100vh-4rem)]">
-        {children}
-      </main>
+    <div className="min-h-screen lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)]">
+      <Sidebar isOpen={sidebarOpen} onClose={closeSidebar} />
+      <div className="min-w-0">
+        <Navbar onMenuClick={() => setSidebarOpen(true)} menuOpen={sidebarOpen} />
+        <main className="min-h-[calc(100vh-3.75rem)]">{children}</main>
+      </div>
     </div>
   );
 }

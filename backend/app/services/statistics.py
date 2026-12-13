@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.repositories.statistics import StatisticsRepository
@@ -6,6 +8,7 @@ from app.schemas.statistics import (
     MonthActivity,
     StatisticsSummary,
     UserStatistics,
+    YearlyStatistics,
 )
 
 
@@ -25,4 +28,12 @@ class StatisticsService:
             ratings_distribution=distribution,
             top_genres=[GenreCount(**g) for g in top_genres],
             activity_by_month=[MonthActivity(**m) for m in activity],
+        )
+
+    async def get_yearly_statistics(self, user_id: int, year: int) -> YearlyStatistics:
+        start = datetime(year, 1, 1, tzinfo=timezone.utc)
+        end = datetime(year + 1, 1, 1, tzinfo=timezone.utc)
+        completed, genres, perfect_scores = await self.stats.get_yearly_activity(user_id, start, end)
+        return YearlyStatistics(
+            year=year, completed_count=completed, top_genres=genres, perfect_scores=perfect_scores
         )

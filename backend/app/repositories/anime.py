@@ -16,6 +16,16 @@ class AnimeRepository:
         )
         return result.scalar_one_or_none()
 
+    async def get_filters(self) -> tuple[list[Genre], list[int]]:
+        genres = await self.db.scalars(
+            select(Genre).where(Genre.anime.any()).order_by(Genre.name)
+        )
+        years = await self.db.scalars(
+            select(Anime.year).where(Anime.year.between(1900, 2100))
+            .distinct().order_by(Anime.year.desc())
+        )
+        return list(genres), list(years)
+
     def _build_query(
         self,
         search: str | None = None,
@@ -87,9 +97,9 @@ class AnimeRepository:
         }.get(sort, Anime.rating)
 
         if order == "asc":
-            stmt = stmt.order_by(sort_column.asc())
+            stmt = stmt.order_by(sort_column.asc(), Anime.id.asc())
         else:
-            stmt = stmt.order_by(sort_column.desc())
+            stmt = stmt.order_by(sort_column.desc(), Anime.id.desc())
 
         # Считаем общее количество (без limit/offset)
         count_stmt = select(func.count()).select_from(stmt.subquery())

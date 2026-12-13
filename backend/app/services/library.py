@@ -47,20 +47,39 @@ class LibraryService:
     async def update_status(
         self, user_id: int, anime_id: int, new_status: LibraryStatus
     ) -> LibraryEntry:
-        entry = await self.library.get_by_user_and_anime(user_id, anime_id)
-        if not entry:
+        entry = await self._entry_for_update(user_id, anime_id)
+        self.library.set_status(entry, new_status)
+        return await self.library.save(entry)
+
+    async def update_progress(
+        self, user_id: int, anime_id: int, episodes_watched: int
+    ) -> LibraryEntry:
+        entry = await self._entry_for_update(user_id, anime_id)
+        if episodes_watched <= entry.episodes_watched:
+            return await self.library.save(entry)
+        if entry.status not in (LibraryStatus.WATCHING, LibraryStatus.PLANNED):
+            raise HTTPException(
+                status_code=http_status.HTTP_409_CONFLICT,
+                detail="Чтобы отметить серию, переведите аниме в статус «Смотрю»",
+            )
+        anime = await self.anime.get_by_id(anime_id)
+        if anime.episodes_total and episodes_watched > anime.episodes_total:
+            raise HTTPException(
+                status_code=http_status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="Прогресс превышает количество серий",
+            )
+        entry.episodes_watched = episodes_watched
+        entry.status = LibraryStatus.WATCHING
+        return await self.library.save(entry)
+
+    async def _entry_for_update(self, user_id: int, anime_id: int) -> LibraryEntry:
+        entry = await self.library.get_by_user_and_anime(user_id, anime_id, for_update=True)
+        if entry is None:
             raise HTTPException(
                 status_code=http_status.HTTP_404_NOT_FOUND,
                 detail="Аниме не в библиотеке",
             )
-
-        updated = await self.library.update_status(user_id, anime_id, new_status)
-        if not updated:
-            raise HTTPException(
-                status_code=http_status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail="Ошибка обновления",
-            )
-        return updated
+        return entry
 
     async def remove_from_library(self, user_id: int, anime_id: int) -> None:
         entry = await self.library.get_by_user_and_anime(user_id, anime_id)

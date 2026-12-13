@@ -1,7 +1,8 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, useLocation, Link } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { animeApi } from "../api/anime";
 import { favoritesApi } from "../api/favorites";
+import { AnimePoster } from "../components/AnimePoster";
 import { Loader } from "../components/Loader";
 import { HeartIcon } from "../components/icons";
 import { useAuth } from "../contexts/AuthContext";
@@ -14,28 +15,24 @@ import { reviewsApi } from "../api/reviews";
 import { ReviewCard } from "../components/ReviewCard";
 import { ReviewForm } from "../components/ReviewForm";
 import type { Review } from "../types";
-import { translateGenre } from "../types";
+import { animeDescription } from "./animeDescriptions";
+import { ANIME_STATUS_LABELS, ANIME_TYPE_LABELS, translateGenre } from "../types";
 
 export function Anime() {
   const { id } = useParams<{ id: string }>();
   const animeId = Number(id);
+  const { state } = useLocation();
+  const catalogReturn = state?.catalogReturn ?? "/catalog";
   const { user } = useAuth();
   const { showToast } = useToast();
   const queryClient = useQueryClient();
-  
 
   const {
     summary: rating,
     isPending: ratingPending,
     rate: handleRate,
     remove: handleRemoveRating,
-} = useRating(animeId);
-// Проверяем наличие эпизодов
-const { data: episodes = [] } = useQuery({
-  queryKey: ["episodes", animeId],
-  queryFn: () => animeApi.listEpisodes(animeId),
-  enabled: !isNaN(animeId),
-});
+  } = useRating(animeId);
 
   // Отзывы
   const [reviewSort, setReviewSort] = useState<"new" | "popular">("new");
@@ -108,214 +105,192 @@ const { data: episodes = [] } = useQuery({
     return (
       <div className="container mx-auto px-4 py-20 text-center">
         <p className="text-muted mb-4">Аниме не найдено</p>
-        <Link to="/catalog" className="btn-primary inline-block">
+        <Link to={catalogReturn} className="btn-primary inline-block">
           Вернуться в каталог
         </Link>
       </div>
     );
   }
 
+  const description = animeDescription(anime.title, anime.description);
+  const average = rating && rating.count > 0 ? rating.average : anime.rating;
+  const ratingCount = rating && rating.count > 0 ? rating.count : anime.rating_count;
+  const facts = [
+    { label: "Студия", value: anime.studio },
+    { label: "Серий", value: anime.type === "movie" ? null : anime.episodes_total },
+    { label: anime.type === "movie" ? "Длительность" : "Серия", value: anime.duration_minutes ? `${anime.duration_minutes} мин` : null },
+  ].filter((fact) => fact.value);
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      <Link to="/catalog" className="text-sm text-muted hover:text-white">
-        ← Назад в каталог
+    <div className="page-shell">
+      <Link to={catalogReturn} className="mb-5 inline-flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-white">
+        <span aria-hidden="true">←</span> Назад в каталог
       </Link>
 
-      <div className="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-8 mt-6">
-        <div className="aspect-[2/3] bg-surface rounded-xl overflow-hidden border border-border">
-          {anime.poster_url ? (
-            <img
-              src={anime.poster_url}
-              alt={anime.title}
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-6xl">
-              🎬
-            </div>
-          )}
-        </div>
+      <section
+        className="grid items-start gap-6 rounded-[1.25rem] border border-border bg-surface bg-[radial-gradient(ellipse_at_top_right,rgba(151,117,250,0.15),transparent_65%)] p-4 sm:p-6 md:grid-cols-[minmax(12rem,16rem)_minmax(0,1fr)] lg:gap-10 lg:p-8"
+        aria-labelledby="anime-title"
+      >
+        <AnimePoster anime={anime} priority className="mx-auto aspect-[2/3] w-full max-w-[15rem] rounded-xl shadow-lg shadow-black/30 md:max-w-none" />
 
-        <div>
-          <h1 className="text-4xl font-bold">{anime.title}</h1>
-          {anime.title_en && <p className="text-muted mt-1">{anime.title_en}</p>}
-          {anime.title_jp && (
-            <p className="text-muted text-sm">{anime.title_jp}</p>
-          )}
-
-          <div className="flex flex-wrap items-center gap-4 mt-4 text-sm">
-            <span className="bg-primary/20 text-primary px-3 py-1 rounded-full font-bold">
-              ⭐ {rating ? rating.average.toFixed(1) : anime.rating.toFixed(1)}
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-gray-300">
+            {anime.year && <span>{anime.year}</span>}
+            <span>{ANIME_TYPE_LABELS[anime.type]}</span>
+            <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-violet-100">
+              {ANIME_STATUS_LABELS[anime.status]}
             </span>
-            <span className="text-muted">
-              {rating ? rating.count : anime.rating_count} оценок
-            </span>
-            {anime.year && <span className="text-muted">{anime.year}</span>}
-            <span className="text-muted uppercase">{anime.type}</span>
-            <span className="text-muted">{anime.status}</span>
-        </div>
-
-          <div className="flex flex-wrap gap-2 mt-4">
-            {anime.genres.map((g) => (
-              <span
-                key={g.id}
-                className="bg-surface border border-border px-3 py-1 rounded-full text-sm"
-              >
-                {translateGenre(g.slug)}
-              </span>
-            ))}
           </div>
-
-          {anime.description && (
-            <p className="mt-6 leading-relaxed text-gray-300">
-              {anime.description}
-            </p>
+          <h1 id="anime-title" className="mt-3 break-words text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+            {anime.title}
+          </h1>
+          {anime.title_en && anime.title_en !== anime.title && (
+            <p className="mt-2 text-base text-gray-400">{anime.title_en}</p>
+          )}
+          {anime.title_jp && anime.title_jp !== anime.title && (
+            <p className="mt-1 text-sm text-gray-400" lang="ja">{anime.title_jp}</p>
           )}
 
-          <div className="grid grid-cols-2 gap-4 mt-6 text-sm">
-            {anime.studio && (
-              <div>
-                <span className="text-muted">Студия:</span> {anime.studio}
-              </div>
-            )}
-            {anime.episodes_total && (
-              <div>
-                <span className="text-muted">Эпизодов:</span>{" "}
-                {anime.episodes_total}
-              </div>
-            )}
-            {anime.duration_minutes && (
-              <div>
-                <span className="text-muted">Длительность:</span>{" "}
-                {anime.duration_minutes} мин
-              </div>
-            )}
-          </div>
-            {/* Оценка */}
-            <div className="mt-6 p-4 rounded-xl bg-surface/50 border border-white/5">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-sm font-medium text-gray-300">
-                  Ваша оценка
-                </span>
-                {rating?.user_rating && (
-                  <span className="text-xs text-muted">
-                    Оценено
-                  </span>
-                )}
-              </div>
-              <StarRating
-                value={rating?.user_rating ?? null}
-                onChange={handleRate}
-                onRemove={handleRemoveRating}
-                disabled={ratingPending}
-                size="lg"
-              />
-              </div>
-                    {/* ============ ОТЗЫВЫ ============ */}
-        <div className="mt-12 pt-8 border-t border-white/10">
-          <h2 className="text-2xl font-bold font-display mb-6">
-            Отзывы
-            {reviews.length > 0 && (
-              <span className="text-muted text-base font-normal ml-2">
-                ({reviews.length})
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            {average > 0 && (
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-amber-400/10 px-2.5 py-1 text-sm font-semibold tabular-nums text-amber-200">
+                <span aria-hidden="true">★</span>
+                <span className="sr-only">Рейтинг </span>{average.toFixed(1)}
+                <span className="text-xs font-normal text-amber-100/70">({ratingCount})</span>
               </span>
             )}
-          </h2>
-
-          {/* Форма — только для авторизованных */}
-          {user && !myReview && !editingReview && (
-            <div className="mb-6">
-              <ReviewForm animeId={animeId} />
-            </div>
-          )}
-
-          {/* Редактирование своего отзыва */}
-          {user && editingReview && (
-            <div className="mb-6">
-              <ReviewForm
-                animeId={animeId}
-                editingReview={editingReview}
-                onCancelEdit={() => setEditingReview(null)}
-              />
-            </div>
-          )}
-
-          {/* Сортировка */}
-          {reviews.length > 1 && (
-            <div className="flex gap-2 mb-4">
-              {(["new", "popular"] as const).map((s) => (
-                <button
-                  key={s}
-                  onClick={() => setReviewSort(s)}
-                  className={`
-                    px-4 py-2 rounded-xl text-sm font-medium transition-all
-                    ${
-                      reviewSort === s
-                        ? "bg-primary/20 text-primary border border-primary/40"
-                        : "text-gray-400 hover:text-white hover:bg-white/5 border border-transparent"
-                    }
-                  `}
-                >
-                  {s === "new" ? "Новые" : "Популярные"}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Список отзывов */}
-          {reviews.length === 0 && (
-            <div className="text-center py-12 text-muted">
-              Пока нет отзывов. Будь первым!
-            </div>
-          )}
-
-          <div className="space-y-4">
-            {myReview && (
-              <ReviewCard
-                review={myReview}
-                onEdit={(r) => setEditingReview(r)}
-              />
-            )}
-            {otherReviews.map((review) => (
-              <ReviewCard key={review.id} review={review} />
-            ))}
-          </div>
-        </div>
-          {/* Кнопки */}
-          <div className="flex flex-wrap gap-3 mt-8">
-            {/* Кнопка "Смотреть" — только если есть эпизоды */}
-            {episodes.length > 0 && (
+            {anime.genres.map((genre) => (
               <Link
-                to={`/watch/${anime.id}/1`}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-primary to-accent hover:from-primary-hover hover:to-pink-600 text-white font-semibold transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-primary/30"
+                key={genre.id}
+                to={`/catalog?genre=${encodeURIComponent(genre.slug)}`}
+                className="rounded-full border border-white/10 px-3 py-1 text-xs text-gray-200 transition-colors hover:border-primary hover:text-white"
               >
-                ▶ Смотреть
+                {translateGenre(genre.name)}
               </Link>
-            )}
+            ))}
+          </div>
 
-            {/* В избранное */}
+          {description && (
+            <div className="mt-6">
+              <h2 className="mb-2 text-base font-semibold">О сюжете</h2>
+              <p className="max-w-[65ch] whitespace-pre-line text-sm leading-7 text-gray-300 sm:text-base">{description}</p>
+            </div>
+          )}
+
+          {facts.length > 0 && (
+            <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-4 text-sm">
+              {facts.map(({ label, value }) => (
+                <div key={label}>
+                  <dt className="text-xs text-gray-400">{label}</dt>
+                  <dd className="mt-0.5 font-medium text-gray-100">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            <Link to={`/watch/${anime.id}`} className="btn-primary">
+              <span aria-hidden="true">▶</span> {anime.type === "movie" ? "Смотреть" : "Сезоны и серии"}
+            </Link>
+            <LibraryButton animeId={animeId} />
             <button
+              type="button"
               onClick={handleFavoriteToggle}
               disabled={addMutation.isPending || removeMutation.isPending}
-              className={`
-                inline-flex items-center gap-2 px-5 py-3 rounded-xl font-medium
-                transition-all duration-300
-                ${
-                  isFavorite
-                    ? "bg-accent/20 border border-accent/50 text-accent hover:bg-accent/30"
-                    : "glass-button hover:bg-primary/25 hover:border-primary/50"
-                }
-              `}
+              aria-pressed={isFavorite}
+              className={`glass-button inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-medium hover:bg-primary/25 ${isFavorite ? "text-accent" : ""}`}
             >
-              <HeartIcon className="w-5 h-5" filled={isFavorite} />
+              <HeartIcon className="h-5 w-5" filled={isFavorite} />
               {isFavorite ? "В избранном" : "В избранное"}
             </button>
-
-            {/* В библиотеку */}
-            <LibraryButton animeId={animeId} />
           </div>
         </div>
+      </section>
+
+      <div className="mx-auto mt-8 max-w-4xl rounded-xl border border-white/10 bg-surface p-4 sm:p-6">
+        <h2 className="mb-3 text-base font-semibold">Ваша оценка</h2>
+        {user ? (
+          <StarRating
+            value={rating?.user_rating ?? null}
+            onChange={handleRate}
+            onRemove={handleRemoveRating}
+            disabled={ratingPending}
+            size="lg"
+          />
+        ) : (
+          <Link to="/login" className="text-sm text-violet-300 hover:underline">Войти, чтобы оценить</Link>
+        )}
       </div>
+
+      <section className="mx-auto mt-10 max-w-4xl border-t border-white/10 pt-8" aria-labelledby="anime-reviews">
+        <h2 id="anime-reviews" className="text-2xl font-bold font-display mb-6">
+          Отзывы
+          {reviews.length > 0 && (
+            <span className="text-muted text-base font-normal ml-2">
+              ({reviews.length})
+            </span>
+          )}
+        </h2>
+
+        {/* Форма — только для авторизованных */}
+        {user && !myReview && !editingReview && (
+          <div className="mb-6">
+            <ReviewForm animeId={animeId} />
+          </div>
+        )}
+
+        {/* Редактирование своего отзыва */}
+        {user && editingReview && (
+          <div className="mb-6">
+            <ReviewForm
+              animeId={animeId}
+              editingReview={editingReview}
+              onCancelEdit={() => setEditingReview(null)}
+            />
+          </div>
+        )}
+
+        {/* Сортировка */}
+        {reviews.length > 1 && (
+          <div className="flex gap-2 mb-4">
+            {(["new", "popular"] as const).map((s) => (
+              <button
+                key={s}
+                onClick={() => setReviewSort(s)}
+                className={`
+                  px-4 py-2 rounded-xl text-sm font-medium transition-all
+                  ${
+                    reviewSort === s
+                      ? "bg-primary/20 text-primary border border-primary/40"
+                      : "text-gray-400 hover:text-white hover:bg-white/5 border border-transparent"
+                  }
+                `}
+              >
+                {s === "new" ? "Новые" : "Популярные"}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Список отзывов */}
+        {reviews.length === 0 && (
+          <div className="text-center py-12 text-muted">
+            Пока нет отзывов. Будь первым!
+          </div>
+        )}
+
+        <div className="space-y-4">
+          {myReview && (
+            <ReviewCard
+              review={myReview}
+              onEdit={(r) => setEditingReview(r)}
+            />
+          )}
+          {otherReviews.map((review) => (
+            <ReviewCard key={review.id} review={review} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

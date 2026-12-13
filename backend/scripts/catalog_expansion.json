@@ -1,0 +1,1969 @@
+{
+  "genres": {
+    "action": "Action",
+    "adventure": "Adventure",
+    "comedy": "Comedy",
+    "drama": "Drama",
+    "fantasy": "Fantasy",
+    "historical": "Historical",
+    "horror": "Horror",
+    "isekai": "Isekai",
+    "mecha": "Mecha",
+    "military": "Military",
+    "music": "Music",
+    "mystery": "Mystery",
+    "psychological": "Psychological",
+    "romance": "Romance",
+    "school": "School",
+    "sci-fi": "Sci-Fi",
+    "slice-of-life": "Slice of Life",
+    "sports": "Sports",
+    "supernatural": "Supernatural",
+    "thriller": "Thriller"
+  },
+  "anime": [
+    {
+      "title": "Первый шаг",
+      "title_en": "Fighting Spirit",
+      "year": 2000,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 75,
+      "duration_minutes": 23,
+      "studio": "Madhouse",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/4/86334.jpg",
+      "description": "Застенчивый Иппо приходит в боксёрский зал и находит дело, ради которого готов выходить на ринг снова и снова.",
+      "genres": [
+        "sports"
+      ],
+      "source": "https://myanimelist.net/anime/263",
+      "alternative_titles": "Hajime no Ippo"
+    },
+    {
+      "title": "Баскетбол Куроко",
+      "title_en": "Kuroko's Basketball",
+      "year": 2012,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 25,
+      "duration_minutes": 24,
+      "studio": "Production I.G",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/11/50453l.jpg",
+      "description": "Незаметный разыгрывающий Куроко и талантливый Кагами бросают вызов бывшим звёздам школьного баскетбола.",
+      "genres": [
+        "sports",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/11771",
+      "alternative_titles": "Kuroko no Basket"
+    },
+    {
+      "title": "Пинг-понг",
+      "title_en": "Ping Pong the Animation",
+      "year": 2014,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 11,
+      "duration_minutes": 23,
+      "studio": "Tatsunoko Production",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1586/146565l.jpg",
+      "description": "Два друга с разным отношением к настольному теннису начинают всерьёз соперничать на школьных турнирах.",
+      "genres": [
+        "drama",
+        "sports"
+      ],
+      "source": "https://myanimelist.net/anime/22135"
+    },
+    {
+      "title": "Синяя тюрьма: Блю Лок",
+      "title_en": "Blue Lock",
+      "year": 2022,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 24,
+      "duration_minutes": 24,
+      "studio": "8bit",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1258/126929l.jpg",
+      "description": "Сотни молодых футболистов попадают в закрытую программу, где им предстоит побороться за место главного нападающего сборной.",
+      "genres": [
+        "sports"
+      ],
+      "source": "https://myanimelist.net/anime/49596",
+      "title_jp": "ブルーロック"
+    },
+    {
+      "title": "Мэйджор",
+      "title_en": "Major S1",
+      "year": 2004,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 26,
+      "duration_minutes": 25,
+      "studio": "Studio Hibari",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/13/73973l.jpg",
+      "description": "Мальчик по имени Горо мечтает, как его отец, стать профессиональным бейсболистом и собирает команду для первых матчей.",
+      "genres": [
+        "sports"
+      ],
+      "source": "https://myanimelist.net/anime/627"
+    },
+    {
+      "title": "Юри на льду",
+      "title_en": "Yuri!!! On Ice",
+      "year": 2016,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 23,
+      "studio": "MAPPA",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/6/81149l.jpg",
+      "description": "После неудачного сезона фигурист Юри возвращается домой, где неожиданно получает предложение тренироваться у своего кумира.",
+      "genres": [
+        "sports"
+      ],
+      "source": "https://myanimelist.net/anime/32995",
+      "title_jp": "ユーリ!!! on ICE"
+    },
+    {
+      "title": "Трусливый велосипедист",
+      "title_en": "Yowamushi Pedal",
+      "year": 2013,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 38,
+      "duration_minutes": 24,
+      "studio": "TMS Entertainment",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/5/53211l.jpg",
+      "description": "Отаку Онода присоединяется к школьному велоклубу после того, как опытные гонщики замечают его талант на подъёмах.",
+      "genres": [
+        "sports"
+      ],
+      "source": "https://myanimelist.net/anime/18179"
+    },
+    {
+      "title": "Добро пожаловать в бальный зал",
+      "title_en": "Welcome to the Ballroom",
+      "year": 2017,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 24,
+      "duration_minutes": 24,
+      "studio": "Production I.G",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/5/86739l.jpg",
+      "description": "Татара случайно попадает в школу бальных танцев и постепенно понимает, как много в танце зависит от взаимного доверия.",
+      "genres": [
+        "sports"
+      ],
+      "source": "https://myanimelist.net/anime/34636",
+      "title_jp": "ボールルームへようこそ",
+      "alternative_titles": "Ballroom e Youkoso"
+    },
+    {
+      "title": "Торадора!",
+      "title_en": "Toradora!",
+      "year": 2008,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 25,
+      "duration_minutes": 23,
+      "studio": "J.C.Staff",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/13/22128.jpg",
+      "description": "Рюдзи и Тайга договариваются помочь друг другу с признаниями в любви, но чем больше времени проводят вместе, тем сложнее придерживаться плана.",
+      "genres": [
+        "drama",
+        "romance",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/4224"
+    },
+    {
+      "title": "Кланнад",
+      "title_en": "Clannad",
+      "year": 2007,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 23,
+      "duration_minutes": 24,
+      "studio": "Kyoto Animation",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1804/95033l.jpg",
+      "description": "Томоя знакомится с Нагисой и помогает ей возродить школьный театральный кружок, постепенно сближаясь с другими учениками.",
+      "genres": [
+        "drama",
+        "romance",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/2167"
+    },
+    {
+      "title": "Кланнад: Продолжение истории",
+      "title_en": "Clannad: After Story",
+      "year": 2008,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 24,
+      "duration_minutes": 24,
+      "studio": "Kyoto Animation",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1299/110774l.jpg",
+      "description": "После школы Томоя и Нагиса пробуют построить самостоятельную жизнь и впервые принимают решения, от которых зависит их семья.",
+      "genres": [
+        "drama",
+        "romance"
+      ],
+      "source": "https://myanimelist.net/anime/4181"
+    },
+    {
+      "title": "Достучаться до тебя",
+      "title_en": "Kimi ni Todoke: From Me to You",
+      "year": 2009,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 25,
+      "duration_minutes": 22,
+      "studio": "Production I.G",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1502/124384l.jpg",
+      "description": "Из-за внешности одноклассники сторонятся Савако, пока открытость популярного ученика не помогает ей завести первых друзей.",
+      "genres": [
+        "drama",
+        "romance",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/6045",
+      "alternative_titles": "Kimi ni Todoke"
+    },
+    {
+      "title": "Ежемесячное сёдзё Нодзаки",
+      "title_en": "Monthly Girls' Nozaki-kun",
+      "year": 2014,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 24,
+      "studio": "Doga Kobo",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/5/66083l.jpg",
+      "description": "Признавшись Нодзаки в чувствах, Тиё случайно становится помощницей автора романтической манги.",
+      "genres": [
+        "comedy",
+        "romance",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/23289",
+      "alternative_titles": "Gekkan Shoujo Nozaki-kun"
+    },
+    {
+      "title": "Кошечка из Сакурасо",
+      "title_en": "The Pet Girl of Sakurasou",
+      "year": 2012,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 24,
+      "duration_minutes": 23,
+      "studio": "J.C.Staff",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/4/43643l.jpg",
+      "description": "Сората становится соседом талантливой художницы, которой не даются обычные бытовые дела, и заново оценивает собственные амбиции.",
+      "genres": [
+        "drama",
+        "romance",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/13759",
+      "alternative_titles": "Sakura-sou no Pet na Kanojo"
+    },
+    {
+      "title": "Как и ожидалось, моя школьная романтическая жизнь не удалась",
+      "title_en": "My Teen Romantic Comedy SNAFU",
+      "year": 2013,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 24,
+      "studio": "Brain's Base",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1786/120117l.jpg",
+      "description": "Циничного Хатимана направляют в клуб помощи ученикам, где его прямолинейные решения устраивают далеко не всех.",
+      "genres": [
+        "comedy",
+        "romance",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/14813",
+      "alternative_titles": "Yahari Ore no Seishun Love Comedy wa Machigatteiru."
+    },
+    {
+      "title": "Президент студсовета — горничная!",
+      "title_en": "Maid Sama!",
+      "year": 2010,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 26,
+      "duration_minutes": 24,
+      "studio": "J.C.Staff",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/6/25254l.jpg",
+      "description": "Строгая глава школьного совета скрывает подработку в кафе, пока её тайну не узнаёт самый популярный ученик.",
+      "genres": [
+        "comedy",
+        "romance",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/7054",
+      "alternative_titles": "Kaichou wa Maid-sama!"
+    },
+    {
+      "title": "В конечном счёте я стану твоей",
+      "title_en": "Bloom Into You",
+      "year": 2018,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 24,
+      "studio": "TROYCA",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1783/96153l.jpg",
+      "description": "Юу не понимает, почему любовные признания не вызывают у неё ожидаемых чувств, и сближается со старшеклассницей Токо.",
+      "genres": [
+        "drama",
+        "romance",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/37786",
+      "alternative_titles": "Yagate Kimi ni Naru"
+    },
+    {
+      "title": "Моя любовь к Ямаде 999-го уровня",
+      "title_en": "My Love Story with Yamada-kun at Lv999",
+      "year": 2023,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 23,
+      "studio": "Madhouse",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1298/134178l.jpg",
+      "description": "После расставания Аканэ знакомится с молчаливым Ямадой в онлайн-игре, а затем начинает встречать его в обычной жизни.",
+      "genres": [
+        "romance"
+      ],
+      "source": "https://myanimelist.net/anime/53126",
+      "alternative_titles": "Yamada-kun to Lv999 no Koi wo Suru"
+    },
+    {
+      "title": "Лентяйка и Лофер",
+      "title_en": "Skip and Loafer",
+      "year": 2023,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 23,
+      "studio": "P.A. Works",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1518/138730l.jpg",
+      "description": "Девушка из маленького города переезжает в Токио, где знакомство с обаятельным одноклассником помогает ей освоиться в школе.",
+      "genres": [
+        "drama",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/50416",
+      "alternative_titles": "Skip to Loafer"
+    },
+    {
+      "title": "Лагерь на свежем воздухе",
+      "title_en": "Laid-Back Camp",
+      "year": 2018,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 23,
+      "studio": "C-Station",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/4/89877l.jpg",
+      "description": "Рин любит ночевать в палатке одна, но знакомство с Надэсико постепенно вовлекает её в поездки с другими любителями кемпинга.",
+      "genres": [
+        "slice-of-life"
+      ],
+      "source": "https://myanimelist.net/anime/34798",
+      "title_jp": "ゆるキャン△",
+      "alternative_titles": "Yuru Camp△"
+    },
+    {
+      "title": "Баракамон",
+      "title_en": "Barakamon",
+      "year": 2014,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 22,
+      "studio": "Kinema Citrus",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1426/111248l.jpg",
+      "description": "Каллиграф Ханда переезжает на остров после скандала и пытается работать среди соседей, которые не дают ему побыть одному.",
+      "genres": [
+        "slice-of-life"
+      ],
+      "source": "https://myanimelist.net/anime/22789"
+    },
+    {
+      "title": "Мастер Муси",
+      "title_en": "Mushi-Shi",
+      "year": 2005,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 26,
+      "duration_minutes": 23,
+      "studio": "Artland",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/2/73862l.jpg",
+      "description": "Странник Гинко исследует существ муси и помогает людям, чьи жизни меняются после встречи с ними.",
+      "genres": [
+        "adventure",
+        "mystery",
+        "slice-of-life",
+        "supernatural",
+        "historical"
+      ],
+      "source": "https://myanimelist.net/anime/457",
+      "alternative_titles": "Mushishi"
+    },
+    {
+      "title": "Белый ящик",
+      "title_en": "Shirobako",
+      "year": 2014,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 24,
+      "duration_minutes": 24,
+      "studio": "P.A. Works",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1460/141897l.jpg",
+      "description": "Пять подруг начинают работу в аниме-индустрии и узнают, насколько непросто вовремя выпустить даже одну серию.",
+      "genres": [
+        "comedy",
+        "drama"
+      ],
+      "source": "https://myanimelist.net/anime/25835"
+    },
+    {
+      "title": "Оранж",
+      "title_en": "Orange",
+      "year": 2016,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 24,
+      "studio": "Telecom Animation Film",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1415/102477l.jpg",
+      "description": "Нахо получает письма от себя из будущего с просьбой обратить внимание на нового ученика и предотвратить трагедию.",
+      "genres": [
+        "drama",
+        "romance",
+        "sci-fi",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/32729"
+    },
+    {
+      "title": "Мартовский лев",
+      "title_en": "March Comes In Like a Lion",
+      "year": 2016,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 22,
+      "duration_minutes": 25,
+      "studio": "Shaft",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1590/154000l.jpg",
+      "description": "Юный профессионал сёги Рэй живёт один и постепенно находит поддержку в семье трёх сестёр.",
+      "genres": [
+        "drama"
+      ],
+      "source": "https://myanimelist.net/anime/31646",
+      "alternative_titles": "3-gatsu no Lion"
+    },
+    {
+      "title": "Невиданный цветок",
+      "title_en": "Anohana: The Flower We Saw That Day",
+      "year": 2011,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 11,
+      "duration_minutes": 22,
+      "studio": "A-1 Pictures",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/5/79697l.jpg",
+      "description": "После появления призрака подруги Дзинта снова собирает компанию, распавшуюся после её гибели.",
+      "genres": [
+        "drama",
+        "supernatural"
+      ],
+      "source": "https://myanimelist.net/anime/9989",
+      "alternative_titles": "Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai."
+    },
+    {
+      "title": "Деревенская глубинка",
+      "title_en": "Non Non Biyori",
+      "year": 2013,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 24,
+      "studio": "SILVER LINK.",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/2/51581l.jpg",
+      "description": "Переехавшая из Токио Хотару знакомится с детьми из крохотной сельской школы и привыкает к её распорядку.",
+      "genres": [
+        "slice-of-life",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/17549"
+    },
+    {
+      "title": "Добро пожаловать в NHK",
+      "title_en": "Welcome to the N.H.K.",
+      "year": 2006,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 24,
+      "duration_minutes": 23,
+      "studio": "Gonzo",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/3/52675l.jpg",
+      "description": "Затворник Сато пытается найти работу и общаться с людьми после неожиданной встречи с девушкой, обещающей ему помочь.",
+      "genres": [
+        "comedy",
+        "drama",
+        "romance",
+        "psychological"
+      ],
+      "source": "https://myanimelist.net/anime/1210",
+      "alternative_titles": "NHK ni Youkoso!"
+    },
+    {
+      "title": "Мелочи жизни",
+      "title_en": "Nichijou - My Ordinary Life",
+      "year": 2011,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 26,
+      "duration_minutes": 23,
+      "studio": "Kyoto Animation",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/3/75617l.jpg",
+      "description": "Обычный школьный день может включать погоню за едой, разговор с котом или встречу с человеком, у которого есть заводной ключ.",
+      "genres": [
+        "comedy",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/10165",
+      "alternative_titles": "Nichijou"
+    },
+    {
+      "title": "Кэйон!",
+      "title_en": "K-ON!",
+      "year": 2009,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 24,
+      "studio": "Kyoto Animation",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/10/76120l.jpg",
+      "description": "Четыре школьницы вступают в музыкальный клуб, чтобы спасти его от закрытия и подготовить свои первые выступления.",
+      "genres": [
+        "comedy",
+        "music",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/5680"
+    },
+    {
+      "title": "Тетрадь дружбы Нацумэ",
+      "title_en": "Natsume's Book of Friends",
+      "year": 2008,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 24,
+      "studio": "Brain's Base",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1681/108439l.jpg",
+      "description": "Нацумэ наследует тетрадь с именами духов и решает вернуть им свободу, пока опасные существа пытаются завладеть книгой.",
+      "genres": [
+        "slice-of-life",
+        "supernatural"
+      ],
+      "source": "https://myanimelist.net/anime/4081",
+      "alternative_titles": "Natsume Yuujinchou"
+    },
+    {
+      "title": "Иная",
+      "title_en": "Another",
+      "year": 2012,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 24,
+      "studio": "P.A. Works",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/4/75509l.jpg",
+      "description": "Новый ученик обнаруживает, что весь класс делает вид, будто одной девочки не существует, и пытается понять причину.",
+      "genres": [
+        "horror",
+        "mystery",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/11111"
+    },
+    {
+      "title": "Когда плачут цикады",
+      "title_en": "Higurashi: When They Cry",
+      "year": 2006,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 26,
+      "duration_minutes": 24,
+      "studio": "Studio Deen",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/12/19634.jpg",
+      "description": "Переехав в тихую деревню, Кэйити узнаёт о серии странных смертей, а его новые друзья скрывают больше, чем он ожидал.",
+      "genres": [
+        "horror",
+        "mystery",
+        "thriller",
+        "psychological"
+      ],
+      "source": "https://myanimelist.net/anime/934",
+      "alternative_titles": "Higurashi no Naku Koro ni"
+    },
+    {
+      "title": "Город, в котором меня нет",
+      "title_en": "Erased",
+      "year": 2016,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 23,
+      "studio": "A-1 Pictures",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/10/77957l.jpg",
+      "description": "Мужчина возвращается в детство и пытается предотвратить исчезновение одноклассницы, связанное с преступлением в его настоящем.",
+      "genres": [
+        "mystery",
+        "thriller",
+        "psychological"
+      ],
+      "source": "https://myanimelist.net/anime/31043",
+      "alternative_titles": "Boku dake ga Inai Machi"
+    },
+    {
+      "title": "Летнее время",
+      "title_en": "Summer Time Rendering",
+      "year": 2022,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 25,
+      "duration_minutes": 23,
+      "studio": "OLM",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1120/120796l.jpg",
+      "description": "Симпэй приезжает на остров на похороны подруги и обнаруживает, что местные тайны повторяются вместе с одними и теми же событиями.",
+      "genres": [
+        "mystery",
+        "supernatural",
+        "thriller"
+      ],
+      "source": "https://myanimelist.net/anime/47194",
+      "alternative_titles": "Summertime Render"
+    },
+    {
+      "title": "Необычное такси",
+      "title_en": "Odd Taxi",
+      "year": 2021,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 23,
+      "studio": "OLM, P.I.C.S.",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1981/113348l.jpg",
+      "description": "Водитель такси выслушивает истории пассажиров, пока несколько случайных разговоров не связывают его с исчезновением девушки.",
+      "genres": [
+        "drama",
+        "mystery",
+        "thriller"
+      ],
+      "source": "https://myanimelist.net/anime/46102",
+      "title_jp": "オッドタクシー"
+    },
+    {
+      "title": "Обещанный Неверленд",
+      "title_en": "The Promised Neverland",
+      "year": 2019,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 22,
+      "studio": "CloverWorks",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1830/118780l.jpg",
+      "description": "Дети из приюта выясняют, что их заботливая воспитательница скрывает назначение дома, и разрабатывают план побега.",
+      "genres": [
+        "mystery",
+        "thriller",
+        "psychological"
+      ],
+      "source": "https://myanimelist.net/anime/37779",
+      "alternative_titles": "Yakusoku no Neverland"
+    },
+    {
+      "title": "ID: Вторжение",
+      "title_en": "ID: INVADED",
+      "year": 2020,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 24,
+      "studio": "NAZ",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1889/105337l.jpg",
+      "description": "Бывший детектив расследует убийства в виртуальных пространствах, воссозданных из следов мыслей преступников.",
+      "genres": [
+        "mystery",
+        "sci-fi",
+        "thriller",
+        "psychological"
+      ],
+      "source": "https://myanimelist.net/anime/40046",
+      "alternative_titles": "Id:Invaded"
+    },
+    {
+      "title": "Эрго Прокси",
+      "title_en": "Ergo Proxy",
+      "year": 2006,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 23,
+      "duration_minutes": 25,
+      "studio": "Manglobe",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1183/136187l.jpg",
+      "description": "В ограждённом от внешнего мира городе следовательница разбирается в преступлениях разумных машин и происхождении загадочного существа.",
+      "genres": [
+        "mystery",
+        "sci-fi",
+        "thriller",
+        "psychological"
+      ],
+      "source": "https://myanimelist.net/anime/790"
+    },
+    {
+      "title": "Эксперименты Лэйн",
+      "title_en": "Serial Experiments Lain",
+      "year": 1998,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 23,
+      "studio": "Triangle Staff",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1718/91550.jpg",
+      "description": "Подросток получает сообщение от умершей одноклассницы и всё глубже погружается в сеть, где её личность начинает меняться.",
+      "genres": [
+        "drama",
+        "mystery",
+        "sci-fi",
+        "supernatural",
+        "thriller",
+        "psychological"
+      ],
+      "source": "https://myanimelist.net/anime/339"
+    },
+    {
+      "title": "Путешествие Кино",
+      "title_en": "Kino's Journey",
+      "year": 2003,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 24,
+      "studio": "A.C.G.T.",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1763/95397l.jpg",
+      "description": "Кино и говорящий мотоцикл Гермес путешествуют по разным странам, оставаясь в каждой ровно на три дня.",
+      "genres": [
+        "adventure",
+        "drama",
+        "fantasy"
+      ],
+      "source": "https://myanimelist.net/anime/486",
+      "alternative_titles": "Kino no Tabi: The Beautiful World"
+    },
+    {
+      "title": "Хеллсинг Ultimate",
+      "title_en": "Hellsing Ultimate",
+      "year": 2006,
+      "type": "ova",
+      "status": "completed",
+      "episodes_total": 10,
+      "duration_minutes": 49,
+      "studio": "Madhouse, Satelight, Graphinica",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1012/143965l.jpg",
+      "description": "Британская организация использует вампира Алукарда, чтобы сдерживать существ, питающихся людьми.",
+      "genres": [
+        "action",
+        "horror",
+        "supernatural",
+        "military"
+      ],
+      "source": "https://myanimelist.net/anime/777"
+    },
+    {
+      "title": "Истории монстров",
+      "title_en": "Bakemonogatari",
+      "year": 2009,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 15,
+      "duration_minutes": 25,
+      "studio": "Shaft",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/11/75274l.jpg",
+      "description": "Школьник Арараги помогает знакомым, столкнувшимся с необычными проклятиями, и узнаёт, что сверхъестественное связано с их личными проблемами.",
+      "genres": [
+        "mystery",
+        "romance",
+        "supernatural"
+      ],
+      "source": "https://myanimelist.net/anime/5081",
+      "title_jp": "化物語"
+    },
+    {
+      "title": "Код Гиас: Восставший Лелуш R2",
+      "title_en": "Code Geass: Lelouch of the Rebellion R2",
+      "year": 2008,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 25,
+      "duration_minutes": 24,
+      "studio": "Sunrise",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1088/135089l.jpg",
+      "description": "Лелуш пытается вернуться к сопротивлению после потери воспоминаний и вынужден строить планы в изменившемся мире.",
+      "genres": [
+        "drama",
+        "sci-fi",
+        "mecha",
+        "military"
+      ],
+      "source": "https://myanimelist.net/anime/2904",
+      "alternative_titles": "Code Geass: Hangyaku no Lelouch R2"
+    },
+    {
+      "title": "Лог Горизонт",
+      "title_en": "Log Horizon",
+      "year": 2013,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 25,
+      "duration_minutes": 24,
+      "studio": "Satelight",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/5/84004l.jpg",
+      "description": "Тысячи игроков оказываются в мире онлайн-игры, и стратег Сироэ помогает им создать общество с работающими правилами.",
+      "genres": [
+        "action",
+        "adventure",
+        "fantasy"
+      ],
+      "source": "https://myanimelist.net/anime/17265",
+      "title_jp": "ログ・ホライズン"
+    },
+    {
+      "title": "Кабанэри железной крепости",
+      "title_en": "Kabaneri of the Iron Fortress",
+      "year": 2016,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 22,
+      "studio": "Wit Studio",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/12/79164l.jpg",
+      "description": "Люди выживают в укреплённых поселениях, а юный механик испытывает новое оружие на борту бронированного поезда.",
+      "genres": [
+        "action",
+        "fantasy",
+        "horror",
+        "thriller",
+        "historical"
+      ],
+      "source": "https://myanimelist.net/anime/28623",
+      "alternative_titles": "Koutetsujou no Kabaneri"
+    },
+    {
+      "title": "Психопаспорт 2",
+      "title_en": "Psycho-Pass 2",
+      "year": 2014,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 11,
+      "duration_minutes": 23,
+      "studio": "Tatsunoko Production",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1197/100616l.jpg",
+      "description": "Инспектор Аканэ расследует атаки человека, которого система надзора не может распознать и оценить.",
+      "genres": [
+        "action",
+        "mystery",
+        "sci-fi",
+        "thriller",
+        "psychological"
+      ],
+      "source": "https://myanimelist.net/anime/23281",
+      "title_jp": "PSYCHO-PASS サイコパス 2"
+    },
+    {
+      "title": "Пираты Чёрной лагуны",
+      "title_en": "Black Lagoon",
+      "year": 2006,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 23,
+      "studio": "Madhouse",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1906/121592l.jpg",
+      "description": "Японский офисный работник оказывается заложником наёмников и в итоге становится членом их команды в Юго-Восточной Азии.",
+      "genres": [
+        "action"
+      ],
+      "source": "https://myanimelist.net/anime/889"
+    },
+    {
+      "title": "Клеймор",
+      "title_en": "Claymore",
+      "year": 2007,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 26,
+      "duration_minutes": 23,
+      "studio": "Madhouse",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/3/21834l.jpg",
+      "description": "Воительница Клэр охотится на чудовищ, но её собственная сила делает её похожей на тех, кого ей поручено уничтожать.",
+      "genres": [
+        "action",
+        "adventure",
+        "fantasy"
+      ],
+      "source": "https://myanimelist.net/anime/1818"
+    },
+    {
+      "title": "Моб Психо 100 II",
+      "title_en": "Mob Psycho 100 II",
+      "year": 2019,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 24,
+      "studio": "Bones",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1918/96303l.jpg",
+      "description": "Моб увереннее справляется с необычной работой и начинает решать, насколько жизнь должна зависеть от наставника и сверхспособностей.",
+      "genres": [
+        "action",
+        "comedy",
+        "supernatural"
+      ],
+      "source": "https://myanimelist.net/anime/37510"
+    },
+    {
+      "title": "Баккано!",
+      "title_en": "Baccano!",
+      "year": 2007,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 24,
+      "studio": "Brain's Base",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/3/14547.jpg",
+      "description": "Авантюристы, преступники и бессмертные оказываются связаны событиями, которые сходятся во время поездки на трансконтинентальном поезде.",
+      "genres": [
+        "action",
+        "mystery",
+        "supernatural",
+        "historical"
+      ],
+      "source": "https://myanimelist.net/anime/2251",
+      "title_jp": "バッカーノ！"
+    },
+    {
+      "title": "Дюрарара!!",
+      "title_en": "Durarara!!",
+      "year": 2010,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 24,
+      "duration_minutes": 24,
+      "studio": "Brain's Base",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/10/71772l.jpg",
+      "description": "Переехав в Икэбукуро, Микадо знакомится с людьми, чьи тайны оказываются связаны с городскими легендами и уличными группами.",
+      "genres": [
+        "action",
+        "mystery",
+        "supernatural"
+      ],
+      "source": "https://myanimelist.net/anime/6746"
+    },
+    {
+      "title": "91 день",
+      "title_en": "91 Days",
+      "year": 2016,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 24,
+      "studio": "Shuka",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/13/80515l.jpg",
+      "description": "Авилио возвращается в город, где убили его семью, и пытается внедриться в мафиозный клан во времена сухого закона.",
+      "genres": [
+        "action",
+        "drama",
+        "thriller",
+        "historical"
+      ],
+      "source": "https://myanimelist.net/anime/32998"
+    },
+    {
+      "title": "Маги: Лабиринт магии",
+      "title_en": "Magi: The Labyrinth of Magic",
+      "year": 2012,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 25,
+      "duration_minutes": 24,
+      "studio": "A-1 Pictures",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/11/42773l.jpg",
+      "description": "Аладдин отправляется в путешествие и вместе с Алибабой исследует подземелья, которые могут изменить расстановку сил между государствами.",
+      "genres": [
+        "action",
+        "adventure",
+        "fantasy"
+      ],
+      "source": "https://myanimelist.net/anime/14513"
+    },
+    {
+      "title": "Ликорис Рикоил",
+      "title_en": "Lycoris Recoil",
+      "year": 2022,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 24,
+      "studio": "A-1 Pictures",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1261/127311l.jpg",
+      "description": "Две сотрудницы тайной службы работают под прикрытием в токийском кафе и по-разному смотрят на то, как защищать людей.",
+      "genres": [
+        "action"
+      ],
+      "source": "https://myanimelist.net/anime/50709"
+    },
+    {
+      "title": "Космический Денди",
+      "title_en": "Space Dandy",
+      "year": 2014,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 24,
+      "studio": "Bones",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/4/56611l.jpg",
+      "description": "Охотник за редкими пришельцами путешествует с роботом и инопланетянином, а простые задания редко идут по задуманному сценарию.",
+      "genres": [
+        "comedy",
+        "sci-fi"
+      ],
+      "source": "https://myanimelist.net/anime/20057",
+      "title_jp": "スペース☆ダンディ",
+      "alternative_titles": "Space☆Dandy"
+    },
+    {
+      "title": "Одинокий рокер!",
+      "title_en": "Bocchi the Rock!",
+      "year": 2022,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 23,
+      "studio": "CloverWorks",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1448/127956l.jpg",
+      "description": "Застенчивая Хитори годами учится играть на гитаре в одиночку, пока случайная встреча не приводит её в настоящую группу.",
+      "genres": [
+        "comedy",
+        "music"
+      ],
+      "source": "https://myanimelist.net/anime/47917",
+      "title_jp": "ぼっち・ざ・ろっく！"
+    },
+    {
+      "title": "Подземелье вкусностей",
+      "title_en": "Delicious in Dungeon",
+      "year": 2024,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 24,
+      "duration_minutes": 25,
+      "studio": "Trigger",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1711/142478l.jpg",
+      "description": "Команда искателей приключений спасает пропавшую участницу и учится готовить блюда из монстров, встреченных по дороге.",
+      "genres": [
+        "adventure",
+        "comedy",
+        "fantasy"
+      ],
+      "source": "https://myanimelist.net/anime/52701",
+      "alternative_titles": "Dungeon Meshi"
+    },
+    {
+      "title": "Звёздное дитя",
+      "title_en": "[Oshi No Ko]",
+      "year": 2023,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 11,
+      "duration_minutes": 30,
+      "studio": "Doga Kobo",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1812/134736l.jpg",
+      "description": "Двое детей популярной певицы начинают работать в шоу-бизнесе и узнают, как устроена жизнь за сценой.",
+      "genres": [
+        "drama"
+      ],
+      "source": "https://myanimelist.net/anime/52034"
+    },
+    {
+      "title": "Созданный в Бездне",
+      "title_en": "Made in Abyss",
+      "year": 2017,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 25,
+      "studio": "Kinema Citrus",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/6/86733l.jpg",
+      "description": "Рико отправляется в глубины гигантского провала с мальчиком-роботом, надеясь найти мать и узнать происхождение своего спутника.",
+      "genres": [
+        "adventure",
+        "drama",
+        "fantasy",
+        "mystery",
+        "sci-fi"
+      ],
+      "source": "https://myanimelist.net/anime/34599"
+    },
+    {
+      "title": "Из завтрашнего дня разноцветного мира",
+      "title_en": "Iroduku: The World in Colors",
+      "year": 2018,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 24,
+      "studio": "P.A. Works",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1424/93855l.jpg",
+      "description": "Хитоми теряет способность видеть цвета, и бабушка отправляет её в прошлое, где она знакомится с художником.",
+      "genres": [
+        "drama",
+        "fantasy",
+        "romance",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/37497",
+      "title_jp": "色づく世界の明日から",
+      "alternative_titles": "Irozuku Sekai no Ashita kara"
+    },
+    {
+      "title": "Башня Бога",
+      "title_en": "Tower of God",
+      "year": 2020,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 23,
+      "studio": "Telecom Animation Film",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1702/106229l.jpg",
+      "description": "Баам входит в башню вслед за подругой и проходит испытания, чтобы подняться к уровню, куда она стремится.",
+      "genres": [
+        "action",
+        "adventure",
+        "drama",
+        "fantasy",
+        "mystery"
+      ],
+      "source": "https://myanimelist.net/anime/40221",
+      "alternative_titles": "Kami no Tou"
+    },
+    {
+      "title": "Инцидент с монстрами",
+      "title_en": "Kemono Jihen",
+      "year": 2021,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 23,
+      "studio": "Ajia-do",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1258/108331l.jpg",
+      "description": "Детектив расследует гибель животных в деревне и берёт с собой мальчика, который не знает происхождения собственной силы.",
+      "genres": [
+        "action",
+        "mystery",
+        "supernatural"
+      ],
+      "source": "https://myanimelist.net/anime/40908"
+    },
+    {
+      "title": "Семья шпиона",
+      "title_en": "Spy x Family",
+      "year": 2022,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 24,
+      "studio": "Wit Studio, CloverWorks",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1441/122795l.jpg",
+      "description": "Шпион собирает фиктивную семью для задания и не подозревает, что его жена — наёмница, а дочь читает мысли.",
+      "genres": [
+        "action",
+        "comedy"
+      ],
+      "source": "https://myanimelist.net/anime/50265"
+    },
+    {
+      "title": "Мемуары Ванитаса",
+      "title_en": "The Case Study of Vanitas",
+      "year": 2021,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 23,
+      "studio": "Bones",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1401/118483l.jpg",
+      "description": "Вампир Ноэ приезжает в Париж и встречает человека с книгой, способной вмешиваться в природу вампиров.",
+      "genres": [
+        "action",
+        "fantasy",
+        "mystery",
+        "historical"
+      ],
+      "source": "https://myanimelist.net/anime/48580",
+      "alternative_titles": "Vanitas no Karte"
+    },
+    {
+      "title": "Голубой период",
+      "title_en": "Blue Period",
+      "year": 2021,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 23,
+      "studio": "Seven Arcs",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1757/116931l.jpg",
+      "description": "Успешный школьник неожиданно увлекается живописью и решает поступить в художественный вуз, хотя начал рисовать позже соперников.",
+      "genres": [
+        "drama",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/46352"
+    },
+    {
+      "title": "Сасаки и Мияно",
+      "title_en": "Sasaki and Miyano",
+      "year": 2022,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 23,
+      "studio": "Studio Deen",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1182/119308l.jpg",
+      "description": "Любитель романтической манги Мияно начинает делиться любимыми историями со старшеклассником Сасаки, и их дружба постепенно становится ближе.",
+      "genres": [
+        "romance",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/44055",
+      "title_jp": "佐々木と宮野",
+      "alternative_titles": "Sasaki to Miyano"
+    },
+    {
+      "title": "Актриса тысячелетия",
+      "title_en": "Millennium Actress",
+      "year": 2002,
+      "type": "movie",
+      "status": "completed",
+      "episodes_total": 1,
+      "duration_minutes": 86,
+      "studio": "Madhouse",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1648/93626l.jpg",
+      "description": "Пожилая актриса рассказывает о карьере, переплетая воспоминания о собственной жизни с ролями, которые когда-то сыграла.",
+      "genres": [
+        "action",
+        "adventure",
+        "drama",
+        "fantasy",
+        "romance",
+        "historical"
+      ],
+      "source": "https://myanimelist.net/anime/1033",
+      "alternative_titles": "Sennen Joyuu"
+    },
+    {
+      "title": "Меч Чужака",
+      "title_en": "Sword of the Stranger",
+      "year": 2007,
+      "type": "movie",
+      "status": "completed",
+      "episodes_total": 1,
+      "duration_minutes": 102,
+      "studio": "Bones",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/9/87066l.jpg",
+      "description": "Безымянный мечник сопровождает мальчика и его пса, пока за ними охотятся люди, которым ребёнок нужен для ритуала.",
+      "genres": [
+        "action",
+        "adventure",
+        "historical"
+      ],
+      "source": "https://myanimelist.net/anime/2418",
+      "alternative_titles": "Stranger: Mukou Hadan"
+    },
+    {
+      "title": "Навсикая из Долины ветров",
+      "title_en": "Nausicaä of the Valley of the Wind",
+      "year": 1984,
+      "type": "movie",
+      "status": "completed",
+      "episodes_total": 1,
+      "duration_minutes": 117,
+      "studio": "Topcraft",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/10/75914l.jpg",
+      "description": "Принцесса Навсикая пытается остановить войну между соседними странами и понять, почему ядовитый лес разрастается.",
+      "genres": [
+        "adventure",
+        "drama",
+        "fantasy"
+      ],
+      "source": "https://myanimelist.net/anime/572",
+      "title_jp": "風の谷のナウシカ",
+      "alternative_titles": "Kaze no Tani no Nausicaä"
+    },
+    {
+      "title": "Небесный замок Лапута",
+      "title_en": "Castle in the Sky",
+      "year": 1986,
+      "type": "movie",
+      "status": "completed",
+      "episodes_total": 1,
+      "duration_minutes": 124,
+      "studio": "Studio Ghibli",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/5/37799l.jpg",
+      "description": "Мальчик из шахтёрского города встречает девочку с летающим камнем, который может указать путь к легендарному острову.",
+      "genres": [
+        "adventure",
+        "fantasy"
+      ],
+      "source": "https://myanimelist.net/anime/513",
+      "alternative_titles": "Tenkuu no Shiro Laputa"
+    },
+    {
+      "title": "Ведьмина служба доставки",
+      "title_en": "Kiki's Delivery Service",
+      "year": 1989,
+      "type": "movie",
+      "status": "completed",
+      "episodes_total": 1,
+      "duration_minutes": 103,
+      "studio": "Studio Ghibli",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1579/140483l.jpg",
+      "description": "Юная ведьма Кики переезжает в приморский город и открывает службу доставки, чтобы стать самостоятельной.",
+      "genres": [
+        "adventure",
+        "comedy",
+        "drama",
+        "fantasy"
+      ],
+      "source": "https://myanimelist.net/anime/512",
+      "alternative_titles": "Majo no Takkyuubin"
+    },
+    {
+      "title": "Жозе, тигр и рыба",
+      "title_en": "Josee, the Tiger and the Fish",
+      "year": 2020,
+      "type": "movie",
+      "status": "completed",
+      "episodes_total": 1,
+      "duration_minutes": 98,
+      "studio": "Bones",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1714/108892l.jpg",
+      "description": "Студент Цунэо берётся помогать девушке, которая редко покидает дом, и знакомит её с местами, прежде виденными только на рисунках.",
+      "genres": [
+        "drama",
+        "romance"
+      ],
+      "source": "https://myanimelist.net/anime/40787",
+      "title_jp": "ジョゼと虎と魚たち",
+      "alternative_titles": "Josee to Tora to Sakana-tachi"
+    },
+    {
+      "title": "Дитя погоды",
+      "title_en": "Weathering with You",
+      "year": 2019,
+      "type": "movie",
+      "status": "completed",
+      "episodes_total": 1,
+      "duration_minutes": 112,
+      "studio": "CoMix Wave Films",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1880/101146l.jpg",
+      "description": "Сбежавший из дома подросток знакомится с девушкой, которая умеет разгонять дождь, и предлагает использовать её талант для заработка.",
+      "genres": [
+        "drama",
+        "romance",
+        "supernatural"
+      ],
+      "source": "https://myanimelist.net/anime/38826",
+      "alternative_titles": "Tenki no Ko"
+    },
+    {
+      "title": "Судзумэ закрывает двери",
+      "title_en": "Suzume",
+      "year": 2022,
+      "type": "movie",
+      "status": "completed",
+      "episodes_total": 1,
+      "duration_minutes": 121,
+      "studio": "CoMix Wave Films",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1598/128450l.jpg",
+      "description": "Судзумэ встречает странника, который запирает двери, связанные с землетрясениями, и отправляется вместе с ним по Японии.",
+      "genres": [
+        "adventure",
+        "supernatural"
+      ],
+      "source": "https://myanimelist.net/anime/50594",
+      "alternative_titles": "Suzume no Tojimari"
+    },
+    {
+      "title": "Красавица и дракон",
+      "title_en": "Belle",
+      "year": 2021,
+      "type": "movie",
+      "status": "completed",
+      "episodes_total": 1,
+      "duration_minutes": 121,
+      "studio": "Studio Chizu",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1081/115716l.jpg",
+      "description": "Застенчивая школьница становится известной певицей в виртуальном мире, где пытается узнать, кто скрывается под обликом Дракона.",
+      "genres": [
+        "drama",
+        "fantasy",
+        "sci-fi",
+        "music"
+      ],
+      "source": "https://myanimelist.net/anime/44807",
+      "alternative_titles": "Ryuu to Sobakasu no Hime"
+    },
+    {
+      "title": "Воспоминания о будущем",
+      "title_en": "Memories",
+      "year": 1995,
+      "type": "movie",
+      "status": "completed",
+      "episodes_total": 3,
+      "duration_minutes": 37,
+      "studio": "Madhouse, Studio 4¬∞C",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/9/74781l.jpg",
+      "description": "Три истории рассказывают о космическом призраке, случайной биологической катастрофе и городе, живущем ради стрельбы из пушек.",
+      "genres": [
+        "drama",
+        "horror",
+        "sci-fi",
+        "thriller",
+        "military",
+        "psychological"
+      ],
+      "source": "https://myanimelist.net/anime/1462"
+    },
+    {
+      "title": "Паприка",
+      "title_en": "Paprika",
+      "year": 2006,
+      "type": "movie",
+      "status": "completed",
+      "episodes_total": 1,
+      "duration_minutes": 90,
+      "studio": "Madhouse",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1929/93629l.jpg",
+      "description": "Психотерапевт использует устройство для входа в сны, пока его кража не начинает стирать границу между снами и реальностью.",
+      "genres": [
+        "mystery",
+        "sci-fi",
+        "thriller",
+        "psychological"
+      ],
+      "source": "https://myanimelist.net/anime/1943"
+    },
+    {
+      "title": "Сказание о принцессе Кагуя",
+      "title_en": "The Tale of the Princess Kaguya",
+      "year": 2013,
+      "type": "movie",
+      "status": "completed",
+      "episodes_total": 1,
+      "duration_minutes": 137,
+      "studio": "Studio Ghibli",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1935/93606l.jpg",
+      "description": "Старик находит крохотную девочку в стебле бамбука, а когда она вырастает, её пытаются выдать замуж за знатного человека.",
+      "genres": [
+        "fantasy",
+        "historical"
+      ],
+      "source": "https://myanimelist.net/anime/16664",
+      "alternative_titles": "Kaguya-hime no Monogatari"
+    },
+    {
+      "title": "Я хочу съесть твою поджелудочную",
+      "title_en": "I Want To Eat Your Pancreas",
+      "year": 2018,
+      "type": "movie",
+      "status": "completed",
+      "episodes_total": 1,
+      "duration_minutes": 108,
+      "studio": "Studio VOLN",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1768/93291l.jpg",
+      "description": "Замкнутый школьник узнаёт о смертельной болезни одноклассницы и соглашается хранить её секрет, проводя с ней всё больше времени.",
+      "genres": [
+        "drama",
+        "romance",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/36098",
+      "title_jp": "君の膵臓をたべたい",
+      "alternative_titles": "Kimi no Suizou wo Tabetai"
+    },
+    {
+      "title": "Мальчик и чудовище",
+      "title_en": "The Boy and the Beast",
+      "year": 2015,
+      "type": "movie",
+      "status": "completed",
+      "episodes_total": 1,
+      "duration_minutes": 119,
+      "studio": "Studio Chizu",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/11/73540l.jpg",
+      "description": "Одинокий мальчик забредает в город зверей, где вспыльчивый воин берёт его в ученики.",
+      "genres": [
+        "fantasy",
+        "isekai"
+      ],
+      "source": "https://myanimelist.net/anime/28805",
+      "alternative_titles": "Bakemono no Ko"
+    },
+    {
+      "title": "Нет игры — нет жизни",
+      "title_en": "No Game, No Life",
+      "year": 2014,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 23,
+      "studio": "Madhouse",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1074/111944l.jpg",
+      "description": "Двое непобедимых игроков попадают в мир, где даже политические споры решаются играми с обязательными правилами.",
+      "genres": [
+        "comedy",
+        "fantasy",
+        "isekai"
+      ],
+      "source": "https://myanimelist.net/anime/19815",
+      "alternative_titles": "No Game No Life"
+    },
+    {
+      "title": "Не издевайся, Нагаторо",
+      "title_en": "Don't Toy with Me, Miss Nagatoro",
+      "year": 2021,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 23,
+      "studio": "Telecom Animation Film",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1900/110097l.jpg",
+      "description": "Первокурсница регулярно дразнит тихого художника из старшего класса, но их встречи постепенно выходят за рамки подколов.",
+      "genres": [
+        "comedy",
+        "romance",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/42361",
+      "title_jp": "イジらないで、長瀞さん",
+      "alternative_titles": "Ijiranaide, Nagatoro-san"
+    },
+    {
+      "title": "Выдающиеся звери",
+      "title_en": "Beastars",
+      "year": 2019,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 22,
+      "studio": "Orange",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1713/145599l.jpg",
+      "description": "В школе, где вместе учатся травоядные и хищники, волк Лэгоси пытается понять свои чувства к крольчихе Хару.",
+      "genres": [
+        "drama",
+        "thriller",
+        "psychological",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/39195"
+    },
+    {
+      "title": "Класс превосходства",
+      "title_en": "Classroom of the Elite",
+      "year": 2017,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 24,
+      "studio": "Lerche",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/5/86830l.jpg",
+      "description": "Ученики элитной школы узнают, что их привилегии зависят от рейтинга класса и готовности соперничать с соседями.",
+      "genres": [
+        "drama",
+        "thriller",
+        "psychological",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/35507",
+      "alternative_titles": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e"
+    },
+    {
+      "title": "Одному лишь Богу ведомый мир",
+      "title_en": "The World God Only Knows",
+      "year": 2010,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 23,
+      "studio": "Manglobe",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/2/43361l.jpg",
+      "description": "Любитель романтических игр получает задание освобождать девушек от духов, используя навыки, приобретённые за экраном.",
+      "genres": [
+        "comedy",
+        "romance",
+        "supernatural",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/8525",
+      "alternative_titles": "Kami nomi zo Shiru Sekai"
+    },
+    {
+      "title": "Цитрус",
+      "title_en": "Citrus",
+      "year": 2018,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 23,
+      "studio": "Passione",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/11/89985l.jpg",
+      "description": "Юдзу переводится в строгую школу и обнаруживает, что президент студсовета после нового брака родителей стала её сводной сестрой.",
+      "genres": [
+        "drama",
+        "romance",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/34382",
+      "title_jp": "シトラス"
+    },
+    {
+      "title": "Фронт кровавой блокады",
+      "title_en": "Blood Blockade Battlefront",
+      "year": 2015,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 26,
+      "studio": "Bones",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1449/142053l.jpg",
+      "description": "После слияния Нью-Йорка с другим миром молодой фотограф вступает в организацию, которая следит за порядком среди людей и пришельцев.",
+      "genres": [
+        "action",
+        "fantasy"
+      ],
+      "source": "https://myanimelist.net/anime/24439",
+      "alternative_titles": "Kekkai Sensen"
+    },
+    {
+      "title": "Академия ведьмочек",
+      "title_en": "Little Witch Academia",
+      "year": 2017,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 25,
+      "duration_minutes": 24,
+      "studio": "Trigger",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1520/147248l.jpg",
+      "description": "Акко поступает в школу магии, вдохновившись любимой ведьмой, хотя собственные заклинания поначалу у неё почти не работают.",
+      "genres": [
+        "adventure",
+        "comedy",
+        "fantasy",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/33489",
+      "alternative_titles": "Little Witch Academia (TV)"
+    },
+    {
+      "title": "Дорогой во Франксе",
+      "title_en": "DARLING in the FRANXX",
+      "year": 2018,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 24,
+      "duration_minutes": 24,
+      "studio": "A-1 Pictures, Trigger, CloverWorks",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1614/90408l.jpg",
+      "description": "Подростки защищают города в парных боевых машинах, а оставшийся без напарницы Хиро встречает пилота по прозвищу Ноль Два.",
+      "genres": [
+        "drama",
+        "romance",
+        "sci-fi",
+        "mecha"
+      ],
+      "source": "https://myanimelist.net/anime/35849"
+    },
+    {
+      "title": "Унеси меня на Луну",
+      "title_en": "Tonikawa: Over The Moon For You",
+      "year": 2020,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 23,
+      "studio": "Seven Arcs",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1613/108722l.jpg",
+      "description": "В ночь несчастного случая Наса знакомится с Цукасой, а спустя годы они неожиданно встречаются снова и начинают семейную жизнь.",
+      "genres": [
+        "comedy",
+        "romance"
+      ],
+      "source": "https://myanimelist.net/anime/41389",
+      "alternative_titles": "Tonikaku Kawaii"
+    },
+    {
+      "title": "Моя девушка не только милая",
+      "title_en": "Shikimori's Not Just a Cutie",
+      "year": 2022,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 23,
+      "studio": "Doga Kobo",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1995/121695l.jpg",
+      "description": "Неудачливый Идзуми регулярно попадает в неприятности, а его девушка Сикимори выручает его и показывает неожиданно решительную сторону.",
+      "genres": [
+        "comedy",
+        "romance",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/45613",
+      "title_jp": "可愛いだけじゃない式守さん",
+      "alternative_titles": "Kawaii dake ja Nai Shikimori-san"
+    },
+    {
+      "title": "Принцесса Тютю",
+      "title_en": "Princess Tutu",
+      "year": 2002,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 38,
+      "duration_minutes": 16,
+      "studio": "HAL Film Maker",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1145/93646l.jpg",
+      "description": "Утка превращается в ученицу балетной школы и собирает осколки сердца принца, пытаясь изменить ход сказки.",
+      "genres": [
+        "drama",
+        "mystery",
+        "romance"
+      ],
+      "source": "https://myanimelist.net/anime/721",
+      "title_jp": "プリンセスチュチュ"
+    },
+    {
+      "title": "Фантом: Реквием по Призраку",
+      "title_en": "Phantom: Requiem for the Phantom",
+      "year": 2009,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 26,
+      "duration_minutes": 24,
+      "studio": "Bee Train",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/8/22470l.jpg",
+      "description": "Потерявший память юноша вынужден работать на преступный синдикат вместе с убийцей, которую называют Фантомом.",
+      "genres": [
+        "action",
+        "drama",
+        "thriller"
+      ],
+      "source": "https://myanimelist.net/anime/5682"
+    },
+    {
+      "title": "Ну не может моя сестрёнка быть такой милой",
+      "title_en": "OreImo",
+      "year": 2010,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 24,
+      "studio": "AIC Build",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1508/129576l.jpg",
+      "description": "Кёскэ выясняет, что у его сестры есть тайное увлечение, и помогает ей найти людей, с которыми она может его разделить.",
+      "genres": [
+        "comedy"
+      ],
+      "source": "https://myanimelist.net/anime/8769",
+      "title_jp": "俺の妹がこんなに可愛いわけがない",
+      "alternative_titles": "Ore no Imouto ga Konnani Kawaii Wake ga Nai"
+    },
+    {
+      "title": "Судьба: Начало",
+      "title_en": "Fate/Zero",
+      "year": 2011,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 27,
+      "studio": "ufotable",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1887/117644l.jpg",
+      "description": "Маги призывают героев прошлого и сражаются за Грааль, способный исполнить желание победителя.",
+      "genres": [
+        "action",
+        "fantasy"
+      ],
+      "source": "https://myanimelist.net/anime/10087",
+      "title_jp": "フェイト/ゼロ"
+    },
+    {
+      "title": "Судьба: Ночь схватки. Бесконечный мир клинков",
+      "title_en": "Fate/stay night [Unlimited Blade Works]",
+      "year": 2014,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 28,
+      "studio": "ufotable",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/12/67333l.jpg",
+      "description": "Сиро неожиданно призывает мифического героя и вынужден участвовать в борьбе за Грааль вместе с одноклассницей Рин.",
+      "genres": [
+        "action",
+        "fantasy"
+      ],
+      "source": "https://myanimelist.net/anime/22297",
+      "alternative_titles": "Fate/stay night: Unlimited Blade Works"
+    },
+    {
+      "title": "Моя геройская академия 2",
+      "title_en": "My Hero Academia Season 2",
+      "year": 2017,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 25,
+      "duration_minutes": 23,
+      "studio": "Bones",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/12/85221l.jpg",
+      "description": "Ученики Юэй выступают на спортивном фестивале, где могут показать себя профессиональным героям, а после отправляются на стажировку.",
+      "genres": [
+        "action",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/33486",
+      "alternative_titles": "Boku no Hero Academia 2nd Season"
+    },
+    {
+      "title": "Атака титанов 2",
+      "title_en": "Attack on Titan Season 2",
+      "year": 2017,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 12,
+      "duration_minutes": 24,
+      "studio": "Wit Studio",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/4/84177l.jpg",
+      "description": "Солдаты расследуют появление титанов внутри стен, пока вновь обнаруженные угрозы заставляют их по-другому взглянуть на собственных товарищей.",
+      "genres": [
+        "action",
+        "drama",
+        "thriller",
+        "military"
+      ],
+      "source": "https://myanimelist.net/anime/25777",
+      "alternative_titles": "Shingeki no Kyojin Season 2"
+    },
+    {
+      "title": "Самурай Чамплу",
+      "title_en": "Samurai Champloo",
+      "year": 2004,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 26,
+      "duration_minutes": 24,
+      "studio": "Manglobe",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1370/135212l.jpg",
+      "description": "Официантка Фуу спасает двух ссорящихся мечников и требует, чтобы они помогли ей найти самурая, пахнущего подсолнухами.",
+      "genres": [
+        "action",
+        "adventure",
+        "comedy",
+        "historical"
+      ],
+      "source": "https://myanimelist.net/anime/205"
+    },
+    {
+      "title": "Вайолет Эвергарден",
+      "title_en": "Violet Evergarden",
+      "year": 2018,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 13,
+      "duration_minutes": 24,
+      "studio": "Kyoto Animation",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/1795/95088l.jpg",
+      "description": "После войны бывшая солдатка устраивается писать письма и через чужие истории учится понимать чувства и собственное прошлое.",
+      "genres": [
+        "drama"
+      ],
+      "source": "https://myanimelist.net/anime/33352",
+      "title_jp": "ヴァイオレット・エヴァーガーデン"
+    },
+    {
+      "title": "Волейбол!! Третий сезон",
+      "title_en": "Haikyu!! 3rd Season",
+      "year": 2016,
+      "type": "tv",
+      "status": "completed",
+      "episodes_total": 10,
+      "duration_minutes": 24,
+      "studio": "Production I.G",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/7/81992l.jpg",
+      "description": "Карасуно проводит решающий матч против Сираторидзавы и пытается нейтрализовать одного из сильнейших школьных нападающих.",
+      "genres": [
+        "sports",
+        "school"
+      ],
+      "source": "https://myanimelist.net/anime/32935",
+      "title_jp": "ハイキュー!! 烏野高校 VS 白鳥沢学園高校",
+      "alternative_titles": "Haikyuu!! Karasuno Koukou vs. Shiratorizawa Gakuen Koukou"
+    },
+    {
+      "title": "Евангелион 2.22",
+      "title_en": "Evangelion: 2.0 You Can (Not) Advance",
+      "year": 2009,
+      "type": "movie",
+      "status": "completed",
+      "episodes_total": 1,
+      "duration_minutes": 112,
+      "studio": "Khara",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/5/74983l.jpg",
+      "description": "Синдзи и Рэй получают новую напарницу, пока атаки Ангелов заставляют командование раскрывать возможности «Евангелионов».",
+      "genres": [
+        "drama",
+        "sci-fi",
+        "thriller",
+        "mecha",
+        "psychological"
+      ],
+      "source": "https://myanimelist.net/anime/3784",
+      "title_jp": "ヱヴァンゲリヲン新劇場版:破",
+      "alternative_titles": "Evangelion Movie 2: Ha"
+    },
+    {
+      "title": "Ветер крепчает",
+      "title_en": "The Wind Rises",
+      "year": 2013,
+      "type": "movie",
+      "status": "completed",
+      "episodes_total": 1,
+      "duration_minutes": 126,
+      "studio": "Studio Ghibli",
+      "poster_url": "https://cdn.myanimelist.net/images/anime/8/52353l.jpg",
+      "description": "Дзиро мечтает создавать самолёты и работает над своими проектами в годы, когда авиация становится частью подготовки к войне.",
+      "genres": [
+        "drama",
+        "romance",
+        "historical"
+      ],
+      "source": "https://myanimelist.net/anime/16662",
+      "alternative_titles": "Kaze Tachinu"
+    }
+  ]
+}

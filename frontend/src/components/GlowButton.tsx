@@ -1,9 +1,11 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useState, type MouseEvent, type ReactNode } from "react";
+
+import { Link } from "react-router-dom";
 
 interface GlowButtonProps {
   children: ReactNode;
   onClick?: () => void;
-  href?: string;
+  to?: string;
   variant?: "primary" | "ghost";
   className?: string;
 }
@@ -11,17 +13,15 @@ interface GlowButtonProps {
 export function GlowButton({
   children,
   onClick,
-  href,
+  to,
   variant = "primary",
   className = "",
 }: GlowButtonProps) {
-  const buttonRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!buttonRef.current) return;
-    const rect = buttonRef.current.getBoundingClientRect();
+  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
     setPosition({
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
@@ -67,24 +67,23 @@ export function GlowButton({
     </>
   );
 
-  if (href) {
+  if (to) {
     return (
-      <a
-        href={href}
+      <Link
+        to={to}
         className={`${baseClasses} ${variantClasses} ${className}`}
-        ref={buttonRef as any}
         onMouseMove={handleMouseMove}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
         {content}
-      </a>
+      </Link>
     );
   }
 
   return (
-    <div
-      ref={buttonRef}
+    <button
+      type="button"
       onClick={onClick}
       className={`${baseClasses} ${variantClasses} ${className}`}
       onMouseMove={handleMouseMove}
@@ -92,6 +91,6 @@ export function GlowButton({
       onMouseLeave={() => setIsHovered(false)}
     >
       {content}
-    </div>
+    </button>
   );
 }

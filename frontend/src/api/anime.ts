@@ -1,9 +1,11 @@
 import { apiClient } from "./client";
 import type {
   AnimeDetail,
+  AnimeFilters,
   AnimeListItem,
   Episode,
   PaginatedAnime,
+  WatchStructure,
 } from "../types";
 
 export interface AnimeListParams {
@@ -20,6 +22,11 @@ export interface AnimeListParams {
 }
 
 export const animeApi = {
+  async filters(): Promise<AnimeFilters> {
+    const response = await apiClient.get<AnimeFilters>("/anime/filters");
+    return response.data;
+  },
+
   async list(params: AnimeListParams = {}): Promise<PaginatedAnime> {
     const response = await apiClient.get<PaginatedAnime>("/anime", { params });
     return response.data;
@@ -35,6 +42,11 @@ export const animeApi = {
     new_season: AnimeListItem[];
   }> {
     const response = await apiClient.get("/anime/spotlight");
+    return response.data;
+  },
+
+  async seasons(animeId: number): Promise<WatchStructure> {
+    const response = await apiClient.get<WatchStructure>(`/anime/${animeId}/seasons`);
     return response.data;
   },
 

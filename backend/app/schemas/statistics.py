@@ -24,3 +24,14 @@ class UserStatistics(BaseModel):
     ratings_distribution: dict[str, int]    # {"1": 0, "2": 0, ..., "10": 12}
     top_genres: list[GenreCount]
     activity_by_month: list[MonthActivity]
+
+class YearlyAnime(BaseModel):
+    id: int
+    title: str
+
+
+class YearlyStatistics(BaseModel):
+    year: int
+    completed_count: int
+    top_genres: list[GenreCount]
+    perfect_scores: list[YearlyAnime]

@@ -1,155 +1,143 @@
-import { useParams, Link } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { animeApi } from "../api/anime";
+import { EpisodeSelector } from "../components/EpisodeSelector";
+import { ErrorState } from "../components/ErrorState";
 import { Loader } from "../components/Loader";
-import { ArrowRightIcon } from "../components/icons";
+import { VideoPlayer } from "../components/VideoPlayer";
+import type { Episode } from "../types";
+
+function episodeNumber(value: string | null | undefined) {
+  if (!value || !/^[1-9]\d*$/.test(value)) return null;
+  const number = Number(value);
+  return Number.isSafeInteger(number) ? number : null;
+}
+
+function isCatalogTestEpisode(episode: Episode) {
+  return episode.title === "Тестовый эпизод" &&
+    episode.description === "Это тестовый эпизод для проверки плеера.";
+}
 
 export function Watch() {
-  const { animeId, episodeNumber } = useParams<{
-    animeId: string;
-    episodeNumber: string;
-  }>();
+  const { animeId, episodeNumber: routeNumber } = useParams();
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const id = episodeNumber(animeId);
+  const number = routeNumber == null ? 1 : episodeNumber(routeNumber);
 
-  const id = Number(animeId);
-  const num = Number(episodeNumber);
-
-  const { data: anime } = useQuery({
+  const animeQuery = useQuery({
     queryKey: ["anime", id],
-    queryFn: () => animeApi.getById(id),
-    enabled: !isNaN(id),
+    queryFn: () => animeApi.getById(id!),
+    enabled: id !== null,
+  });
+  const structureQuery = useQuery({
+    queryKey: ["watch-seasons", id],
+    queryFn: () => animeApi.seasons(id!),
+    enabled: id !== null,
+  });
+  const structure = structureQuery.data;
+  const requestedSeason = params.get("season");
+  const selectedSeason = requestedSeason == null
+    ? structure?.default_season
+    : episodeNumber(requestedSeason);
+  const season = structure?.seasons.find((item) => item.number === selectedSeason);
+  const seasonAnimeId = season?.anime_id ?? null;
+  const episodesQuery = useQuery({
+    queryKey: ["episodes", seasonAnimeId],
+    queryFn: () => animeApi.listEpisodes(seasonAnimeId!),
+    enabled: seasonAnimeId !== null,
   });
 
-  const {
-    data: episode,
-    isLoading,
-    error,
-  } = useQuery({
-    queryKey: ["episode", id, num],
-    queryFn: () => animeApi.getEpisode(id, num),
-    enabled: !isNaN(id) && !isNaN(num),
-  });
-
-  const { data: episodes = [] } = useQuery({
-    queryKey: ["episodes", id],
-    queryFn: () => animeApi.listEpisodes(id),
-    enabled: !isNaN(id),
-  });
-
-  if (isLoading) return <Loader />;
-
-  if (error || !episode || !anime) {
+  if (animeQuery.isLoading || structureQuery.isLoading) return <Loader />;
+  const anime = animeQuery.data;
+  if (!anime || !structure) {
     return (
-      <div className="container mx-auto px-6 py-20 text-center">
-        <p className="text-muted mb-4">Эпизод не найден</p>
-        <Link to={`/anime/${id}`} className="btn-primary inline-block">
-          Вернуться к аниме
-        </Link>
+      <ErrorState
+        title={id === null ? "Аниме не найдено" : "Не удалось открыть просмотр"}
+        onRetry={id === null ? undefined : () => {
+          void animeQuery.refetch();
+          void structureQuery.refetch();
+        }}
+      />
+    );
+  }
+
+  if (!season || number === null || number > Math.max(1, season.episode_count)) {
+    return (
+      <div className="container mx-auto px-6 py-16 text-center">
+        <h1 className="mb-4 text-xl font-bold">Сезон или серия не найдены</h1>
+        <Link to={`/watch/${anime.id}`} className="btn-primary">Открыть доступные серии</Link>
       </div>
     );
   }
 
-  const videoSrc = episode.video_url;
+  const watchPath = (seasonNumber: number, ep: number) =>
+    `/watch/${anime.id}/${ep}?season=${seasonNumber}`;
+  const episodes = new Map(
+    (episodesQuery.data ?? []).filter((item) => !isCatalogTestEpisode(item))
+      .map((item) => [item.number, item])
+  );
+  const episode = episodes.get(number);
+  const film = anime.type === "movie";
+  const title = film ? structure.title : `${structure.title} — сезон ${season.number}, серия ${number}`;
+  const seasonIndex = structure.seasons.indexOf(season);
+  const previousSeason = structure.seasons[seasonIndex - 1];
+  const nextSeason = structure.seasons[seasonIndex + 1];
+  const previous = number > 1 ? watchPath(season.number, number - 1)
+    : previousSeason?.episode_count ? watchPath(previousSeason.number, previousSeason.episode_count) : null;
+  const next = number < season.episode_count ? watchPath(season.number, number + 1)
+    : nextSeason?.episode_count ? watchPath(nextSeason.number, 1) : null;
+  const selectionKey = `${anime.id}:${season.number}:${number}`;
 
   return (
-    <div className="container mx-auto px-6 py-6">
-      <div className="flex items-center gap-3 mb-4 text-sm">
-        <Link
-          to={`/anime/${id}`}
-          className="text-muted hover:text-white transition-colors"
-        >
-          ← {anime.title}
-        </Link>
-        <span className="text-muted">/</span>
-        <span>Эпизод {episode.number}</span>
-      </div>
+    <div className="page-shell">
+      <Link to={`/anime/${anime.id}`} className="mb-4 inline-flex text-sm text-gray-400 hover:text-white">
+        ← К карточке аниме
+      </Link>
+      <header className="mb-5">
+        <h1 className="break-words text-2xl font-bold tracking-tight sm:text-3xl">{structure.title}</h1>
+        {!film && (
+          <p className="mt-2 text-sm text-violet-200" aria-live="polite">
+            {season.episode_count > 0 ? `Сезон ${season.number} · Серия ${number}` : `Сезон ${season.number}`}
+            {season.label ? ` · ${season.label}` : ""}
+          </p>
+        )}
+      </header>
 
-      <div className="grid lg:grid-cols-[1fr_320px] gap-6">
-        <div>
-          <div className="glass rounded-2xl overflow-hidden border border-white/5 bg-black">
-            {videoSrc.includes("vk.com/video_ext") ||
-            videoSrc.includes("vkvideo.ru/video_ext") ? (
-            <iframe
-                src={videoSrc}
-                className="w-full aspect-video bg-black"
-                allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
-                allowFullScreen
-                frameBorder="0"
-            />
-            ) : (
-            <video
-                key={episode.id}
-                controls
-                autoPlay={false}
-                className="w-full aspect-video bg-black"
-                poster={episode.thumbnail_url || undefined}
-            >
-                <source src={videoSrc} type="video/mp4" />
-                Ваш браузер не поддерживает видео.
-            </video>
-            )}
-          </div>
-
-          <div className="mt-6">
-            <h1 className="text-2xl font-bold font-display">
-              {anime.title} — Эпизод {episode.number}
-            </h1>
-            {episode.title && (
-              <p className="text-muted mt-1">{episode.title}</p>
-            )}
-            {episode.description && (
-              <p className="text-gray-300 mt-4 leading-relaxed">
-                {episode.description}
-              </p>
-            )}
-
-            <div className="flex flex-wrap gap-3 mt-6">
-              {episode.number > 1 && (
-                <Link
-                  to={`/watch/${id}/${episode.number - 1}`}
-                  className="btn-ghost inline-flex items-center gap-2"
-                >
-                  ← Предыдущий
-                </Link>
-              )}
-              {episodes.some((e) => e.number === episode.number + 1) && (
-                <Link
-                  to={`/watch/${id}/${episode.number + 1}`}
-                  className="btn-primary inline-flex items-center gap-2"
-                >
-                  Следующий
-                  <ArrowRightIcon className="w-4 h-4" />
-                </Link>
-              )}
+      <div className={`grid items-start gap-5 ${film ? "max-w-5xl" : "lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_21rem]"}`}>
+        <div className="min-w-0">
+          <VideoPlayer
+            key={`${selectionKey}:${episode?.video_url ?? ""}`}
+            title={title}
+            episode={episode}
+            checkingSource={episodesQuery.isLoading}
+            sourceError={episodesQuery.isError}
+          />
+          {(episode?.title || episode?.description) && (
+            <div className="mt-5">
+              {episode.title && <h2 className="font-semibold">{episode.title}</h2>}
+              {episode.description && <p className="mt-2 whitespace-pre-line text-gray-300">{episode.description}</p>}
             </div>
-          </div>
+          )}
+          {(previous || next) && (
+            <nav aria-label="Переход между сериями" className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              {previous && <Link className="btn-ghost" to={previous}>← Предыдущая серия</Link>}
+              {next && <Link className="btn-primary ml-auto" to={next}>Следующая серия →</Link>}
+            </nav>
+          )}
         </div>
 
-        <aside className="glass rounded-2xl p-4 border border-white/5 h-fit lg:sticky lg:top-20">
-          <h3 className="font-bold font-display mb-4">Эпизоды</h3>
-          <div className="space-y-1 max-h-[600px] overflow-y-auto">
-            {episodes.map((ep) => (
-              <Link
-                key={ep.id}
-                to={`/watch/${id}/${ep.number}`}
-                className={`
-                  block px-3 py-2.5 rounded-lg text-sm transition-colors
-                  ${
-                    ep.number === episode.number
-                      ? "bg-primary/20 text-primary border border-primary/40"
-                      : "text-gray-400 hover:text-white hover:bg-white/5"
-                  }
-                `}
-              >
-                <span className="font-medium">Эпизод {ep.number}</span>
-                {ep.title && (
-                  <span className="block text-xs text-muted mt-0.5 truncate">
-                    {ep.title}
-                  </span>
-                )}
-              </Link>
-            ))}
-          </div>
-        </aside>
+        {!film && (
+          <EpisodeSelector
+            key={selectionKey}
+            seasons={structure.seasons}
+            season={season}
+            number={number}
+            episodes={episodes}
+            watchPath={watchPath}
+            selectSeason={(newSeason) => navigate(watchPath(newSeason, 1))}
+          />
+        )}
       </div>
     </div>
   );

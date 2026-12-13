@@ -18,6 +18,25 @@ export interface Genre {
 export type AnimeType = "tv" | "movie" | "ova" | "ona" | "special";
 export type AnimeStatus = "ongoing" | "completed" | "upcoming";
 
+export const ANIME_TYPE_LABELS: Record<AnimeType, string> = {
+  tv: "Сериал",
+  movie: "Фильм",
+  ova: "OVA",
+  ona: "ONA",
+  special: "Спецвыпуск",
+};
+
+export const ANIME_STATUS_LABELS: Record<AnimeStatus, string> = {
+  ongoing: "Выходит",
+  completed: "Завершено",
+  upcoming: "Анонсировано",
+};
+
+export interface AnimeFilters {
+  genres: Genre[];
+  years: number[];
+}
+
 export interface AnimeListItem {
   id: number;
   title: string;
@@ -78,6 +97,8 @@ export interface LibraryEntry {
   id: number;
   anime_id: number;
   status: LibraryStatus;
+  episodes_watched: number;
+  completed_at: string | null;
   created_at: string;
   updated_at: string;
   anime: AnimeListItem;
@@ -250,6 +271,13 @@ export interface MonthActivity {
   count: number;
 }
 
+export interface YearlyStatistics {
+  year: number;
+  completed_count: number;
+  top_genres: GenreCount[];
+  perfect_scores: { id: number; title: string }[];
+}
+
 export interface UserStatistics {
   summary: StatisticsSummary;
   ratings_distribution: Record<string, number>;
@@ -318,6 +346,19 @@ export interface AdminAnime {
   rating_count: number;
   created_at: string;
 }
+export interface WatchSeason {
+  number: number;
+  label: string | null;
+  episode_count: number;
+  anime_id: number | null;
+}
+
+export interface WatchStructure {
+  title: string;
+  default_season: number;
+  seasons: WatchSeason[];
+}
+
 // Episodes
 export interface Episode {
   id: number;
@@ -325,7 +366,7 @@ export interface Episode {
   number: number;
   title: string | null;
   description: string | null;
-  video_url: string;
+  video_url: string | null;
   thumbnail_url: string | null;
   duration_seconds: number | null;
   created_at: string;

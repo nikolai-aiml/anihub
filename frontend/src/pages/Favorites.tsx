@@ -1,9 +1,7 @@
-import { Link } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { favoritesApi } from "../api/favorites";
 import { AnimeCard } from "../components/AnimeCard";
-import { Loader } from "../components/Loader";
-import { HeartIcon, ArrowRightIcon } from "../components/icons";
+import { HeartIcon } from "../components/icons";
 import { useToast } from "../contexts/ToastContext";
 import { EmptyState } from "../components/EmptyState";
 import { AnimeGridSkeleton } from "../components/AnimeCardSkeleton";
@@ -32,7 +30,7 @@ export function Favorites() {
 
   if (isLoading) {
   return (
-    <div className="container mx-auto px-6 py-8">
+    <div className="page-shell">
       <div className="h-8 w-40 bg-white/5 rounded mb-8 animate-pulse" />
       <AnimeGridSkeleton count={10} />
     </div>
@@ -53,7 +51,7 @@ export function Favorites() {
   }
 
   return (
-    <div className="container mx-auto px-6 py-8">
+    <div className="page-shell">
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-3xl font-bold font-display">Избранное</h1>
@@ -63,7 +61,7 @@ export function Favorites() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+      <div className="catalog-grid">
         {favorites.map((fav) => (
           <div key={fav.id} className="group relative">
             <AnimeCard anime={fav.anime} />

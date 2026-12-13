@@ -48,7 +48,7 @@ export function Search() {
   };
 
   return (
-    <div className="container mx-auto px-6 py-8">
+    <div className="page-shell">
       <div className="mb-8">
         <h1 className="text-3xl font-bold font-display mb-6">Поиск</h1>
 
@@ -136,7 +136,7 @@ export function Search() {
             Найдено: <span className="text-white font-medium">{data.total}</span>
           </div>
 
-          <StaggerContainer className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          <StaggerContainer className="catalog-grid">
             {data.items.map((anime) => (
               <StaggerItem key={anime.id}>
                 <AnimeCard anime={anime} />

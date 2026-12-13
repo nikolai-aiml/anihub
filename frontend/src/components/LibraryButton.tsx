@@ -62,7 +62,8 @@ export function LibraryButton({ animeId }: LibraryButtonProps) {
         entry,
       ]);
       queryClient.invalidateQueries({ queryKey: ["library", "stats"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"] });   // ← ДОБАВЬ
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      queryClient.invalidateQueries({ queryKey: ["yearly-statistics"] });
       showToast(`Добавлено: ${LIBRARY_STATUS_LABELS[entry.status]}`, "success");
       setIsOpen(false);
     },
@@ -79,7 +80,8 @@ export function LibraryButton({ animeId }: LibraryButtonProps) {
         old.map((e) => (e.anime_id === animeId ? entry : e))
       );
       queryClient.invalidateQueries({ queryKey: ["library", "stats"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"] });   // ← ДОБАВЬ
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      queryClient.invalidateQueries({ queryKey: ["yearly-statistics"] });
       showToast(`Статус: ${LIBRARY_STATUS_LABELS[entry.status]}`, "success");
       setIsOpen(false);
     },
@@ -95,7 +97,8 @@ export function LibraryButton({ animeId }: LibraryButtonProps) {
         old.filter((e) => e.anime_id !== animeId)
       );
       queryClient.invalidateQueries({ queryKey: ["library", "stats"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"] });   // ← ДОБАВЬ
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      queryClient.invalidateQueries({ queryKey: ["yearly-statistics"] });
       showToast("Удалено из библиотеки", "success");
       setIsOpen(false);
     },

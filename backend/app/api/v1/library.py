@@ -8,6 +8,7 @@ from app.schemas.library import (
     LibraryEntryCreate,
     LibraryEntryRead,
     LibraryEntryUpdate,
+    LibraryProgressUpdate,
 )
 from app.services.library import LibraryService
 
@@ -56,6 +57,18 @@ async def update_library_status(
 ) -> LibraryEntryRead:
     return await LibraryService(db).update_status(
         current_user.id, anime_id, data.status
+    )
+
+
+@router.patch("/{anime_id}/progress", response_model=LibraryEntryRead)
+async def update_library_progress(
+    anime_id: int,
+    data: LibraryProgressUpdate,
+    current_user: CurrentUser,
+    db: DbSession,
+) -> LibraryEntryRead:
+    return await LibraryService(db).update_progress(
+        current_user.id, anime_id, data.episodes_watched
     )
 
 

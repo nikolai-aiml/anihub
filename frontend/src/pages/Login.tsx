@@ -19,7 +19,8 @@ export function Login() {
       await login(username, password);
       navigate("/profile");
     } catch (err: any) {
-      setError(err.response?.data?.detail || "Ошибка входа");
+      const detail = err.response?.data?.detail;
+      setError(typeof detail === "string" ? detail : "Не удалось войти. Попробуйте ещё раз.");
     } finally {
       setLoading(false);
     }
@@ -33,27 +34,31 @@ export function Login() {
           <p className="text-muted mb-6">Войди в свой аккаунт</p>
 
           {error && (
-            <div className="mb-4 p-3 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm">
+            <div role="alert" className="mb-4 p-3 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm">
               {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm mb-2">Username</label>
+              <label htmlFor="login-username" className="block text-sm mb-2">Имя пользователя</label>
               <input
                 type="text"
                 className="input"
+                id="login-username"
+                autoComplete="username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 required
               />
             </div>
             <div>
-              <label className="block text-sm mb-2">Пароль</label>
+              <label htmlFor="login-password" className="block text-sm mb-2">Пароль</label>
               <input
                 type="password"
                 className="input"
+                id="login-password"
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required

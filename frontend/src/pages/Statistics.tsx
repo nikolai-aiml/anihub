@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useStatistics } from "../hooks/useStatistics";
 import { Loader } from "../components/Loader";
 import { RatingsDistribution } from "../components/charts/RatingsDistribution";
@@ -41,13 +42,17 @@ export function Statistics() {
   ];
 
   return (
-    <div className="container mx-auto px-6 py-8">
+    <div className="page-shell">
       <div className="mb-8">
         <h1 className="text-3xl font-bold font-display">Статистика</h1>
         <p className="text-muted text-sm mt-1">
           Твоя активность и предпочтения
         </p>
       </div>
+
+      <Link to="/statistics/year" className="btn-primary mb-6 inline-block">
+        Мой год в аниме
+      </Link>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
         {summaryCards.map((card) => {

@@ -4,7 +4,7 @@ from datetime import datetime
 from enum import Enum as PyEnum
 from typing import TYPE_CHECKING
 
-from sqlalchemy import DateTime, Enum, ForeignKey, UniqueConstraint, func
+from sqlalchemy import CheckConstraint, DateTime, Enum, ForeignKey, UniqueConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
@@ -26,6 +26,7 @@ class LibraryEntry(Base):
     __tablename__ = "library_entries"
     __table_args__ = (
         UniqueConstraint("user_id", "anime_id", name="uq_library_user_anime"),
+        CheckConstraint("episodes_watched >= 0", name="ck_library_episodes_watched"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
@@ -45,6 +46,8 @@ class LibraryEntry(Base):
         nullable=False,
         index=True,
     )
+    episodes_watched: Mapped[int] = mapped_column(server_default="0", nullable=False)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),

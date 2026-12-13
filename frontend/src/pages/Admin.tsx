@@ -12,8 +12,6 @@ type Tab = "stats" | "users" | "anime";
 
 export function Admin() {
   const { user } = useAuth();
-  const { showToast } = useToast();
-  const queryClient = useQueryClient();
   const [tab, setTab] = useState<Tab>("stats");
 
   // Редирект, если не админ
@@ -22,7 +20,7 @@ export function Admin() {
   }
 
   return (
-    <div className="container mx-auto px-6 py-8">
+    <div className="page-shell">
       <div className="mb-8">
         <h1 className="text-3xl font-bold font-display">Админ-панель</h1>
         <p className="text-muted text-sm mt-1">

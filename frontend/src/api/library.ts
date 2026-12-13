@@ -36,6 +36,14 @@ export const libraryApi = {
     return response.data;
   },
 
+  async updateProgress(animeId: number, episodesWatched: number): Promise<LibraryEntry> {
+    const response = await apiClient.patch<LibraryEntry>(
+      `/users/me/library/${animeId}/progress`,
+      { episodes_watched: episodesWatched }
+    );
+    return response.data;
+  },
+
   async remove(animeId: number): Promise<void> {
     await apiClient.delete(`/users/me/library/${animeId}`);
   },

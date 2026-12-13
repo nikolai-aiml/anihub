@@ -63,6 +63,7 @@ export function NotificationsDropdown() {
         onClick={() => setIsOpen(!isOpen)}
         className="relative p-2 rounded-lg hover:bg-white/5 transition-colors text-gray-300 hover:text-white"
         aria-label="Уведомления"
+        aria-expanded={isOpen}
       >
         <svg
           className="w-5 h-5"
@@ -86,7 +87,7 @@ export function NotificationsDropdown() {
 
       {/* Dropdown */}
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 z-50 glass-strong rounded-2xl border border-white/10 shadow-2xl overflow-hidden">
+        <div className="absolute right-0 top-full mt-2 w-[min(20rem,calc(100vw-4.5rem))] sm:w-96 z-50 glass-strong rounded-2xl border border-white/10 shadow-2xl overflow-hidden">
           {/* Заголовок */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
             <h3 className="font-bold font-display">Уведомления</h3>
